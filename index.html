@@ -3,6 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+    let chosenTheme;
+    try { chosenTheme = localStorage.getItem('aishwari-theme'); } catch {}
+    document.documentElement.dataset.theme = chosenTheme || (systemTheme.matches ? 'dark' : 'light');
+  </script>
   <meta name="description" content="Aishwari Sirur’s work in product management, AI engineering and campus leadership at Stanford, OpenAI and UC Davis.">
   <title>Aishwari Sirur · Product Manager &amp; AI Engineer</title>
   <link rel="stylesheet" href="intro.css">
@@ -11,6 +18,21 @@
 <body id="top">
   <header class="wrap masthead">
     <h1><a href="#top">Aishwari Sirur</a></h1>
+    <nav aria-label="Portfolio">
+      <a href="#education">Education</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button id="theme" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M21 14A9.5 9.5 0 0 1 10 3a9.25 9.25 0 1 0 11 11Z"/>
+      </svg>
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.1"/>
+        <path d="M12 2v2.3M12 19.7V22M2 12h2.3M19.7 12H22M4.9 4.9l1.6 1.6m11 11 1.6 1.6m0-14.2-1.6 1.6m-11 11-1.6 1.6"/>
+      </svg>
+    </button>
   </header>
 
   <main>
@@ -37,9 +59,116 @@
       </div>
     </section>
 
+    <div class="wrap background-info">
+    <section id="education" aria-labelledby="education-title">
+      <h2 id="education-title">Education</h2>
+      <div class="school">
+        <h3>University of California, Davis</h3>
+        <p>B.S. in Computer Science</p>
+        <p>Minor in Business</p>
+        <p class="years">2024 – 2028</p>
+      </div>
+    </section>
+    <section id="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title">Experience</h2>
+      <div class="stack">
+        <details name="roles" class="stanford" open>
+          <summary>
+            <span class="employer">Stanford University</span>
+            <span class="position">AI Engineer Intern</span>
+            <span class="dates">Jun 2026 – Present</span>
+            <span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="story">
+            <div class="description">
+              <p>I built a Gemini Enterprise agent that checks whether researchers and colleges qualify for grants. It saves the team more than 10 hours a month.</p>
+              <p>I also write guides to help people across Stanford get started with Claude, Gemini and ChatGPT.</p>
+            </div>
+          </div>
+        </details>
+
+        <details name="roles" class="openai">
+          <summary>
+            <span class="employer">OpenAI</span>
+            <span class="position">Campus Lead</span>
+            <span class="dates">Aug 2026 – Present</span>
+            <span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="story">
+            <div class="description">
+              <p>I’ve led four workshops and five studio sessions at UC Davis. The workshops typically drew 30–50 people each.</p>
+              <p>I showed students how to build websites with Sites, work across apps with Codex Computer Use, and automate tasks in ChatGPT.</p>
+            </div>
+          </div>
+        </details>
+
+        <details name="roles" class="pairr">
+          <summary>
+            <span class="employer">PAIRR at UC Davis</span>
+            <span class="position">Research Assistant</span>
+            <span class="dates">Jan 2026 – Jun 2026</span>
+            <span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="story">
+            <div class="description">
+              <p>How does using AI in a writing course change what students think of it? I cleaned survey data from more than 500 students and analyzed over 20 interviews for the Peer &amp; AI Review + Reflection study.</p>
+              <p>I used R to compare survey responses before and after the course and presented our findings at the Undergraduate Research Conference.</p>
+              <a class="inline" href="https://github.com/acarva203/aishwari-portfolio/blob/main/public/pairr-conference-poster.png" target="_blank" rel="noopener noreferrer">View the research poster</a>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    </div>
+    <div class="wrap lower">
+      <div class="capabilities">
+        <section id="skills" aria-labelledby="skills-title">
+          <h2 id="skills-title">Skills</h2>
+          <ul class="skills">
+          <li><svg aria-hidden="true" viewBox="0 0 32 32"><circle cx="13" cy="13" r="8.5"/><path d="m19 19 8 8"/><circle cx="13" cy="11" r="2.4"/><path d="M8.7 18c.6-4.4 8-4.4 8.6 0"/></svg>User research</li>
+          <li><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M4 27V5m0 2h14v5H4m9 4h12v5H13zm6 9h9M8 16h1m0 5h1"/></svg>Roadmapping</li>
+          <li><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M5 4h13a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-8l-6 5v-5a2 2 0 0 1-2-2V7a3 3 0 0 1 3-3Z"/><path d="M25 12h2a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-1v4l-6-4h-6a3 3 0 0 1-3-3v-1M7 10h9"/></svg>Collaboration</li>
+          <li><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M3 27 15 10l6 9 3-4 6 12H3Zm12-17V2l10 3-10 3M11 16l4 2 3-3"/></svg>Leadership</li>
+          <li><svg aria-hidden="true" viewBox="0 0 32 32"><circle cx="7" cy="23" r="4"/><circle cx="25" cy="23" r="4"/><circle cx="16" cy="7" r="4"/><path d="m14 10-5 9m9-9 5 9m-12 4h10"/></svg>Google ADK</li>
+          <li><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M10 25a7.5 7.5 0 1 1 6-12M6 11a11 11 0 0 1 21 3 6 6 0 0 1-3 11H10"/><path d="M11 25a4 4 0 0 1 0-8h5"/></svg>Google Cloud</li>
+          <li><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M4 23q10 9 23 1m-4-2 5-.5-.8 4.2"/><text x="1.1" y="19.3" fill="currentColor" stroke="none" style="font:500 16.6px Arial;letter-spacing:-.6px">aws</text></svg>AWS</li>
+          <li><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M10 12V6q0-3 6-3t6 3v8q0 3-3 3h-6q-3 0-3 3v4H6q-3 0-3-6t3-6h10"/><path d="M22 9h4q3 0 3 6t-3 6H16m6 0v5q0 3-6 3t-6-3"/><circle cx="14.5" cy="7.5" r=".5"/><circle cx="18" cy="25" r=".5"/></svg>Python</li>
+          </ul>
+        </section>
+      </div>
+
+      <section id="contact" aria-labelledby="contact-title">
+        <div class="contact-top">
+          <h2 id="contact-title">Get in touch</h2>
+          <div class="social">
+            <a href="https://www.linkedin.com/in/aishwari-sirur" aria-label="Aishwari on LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 1h18a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Zm1 19h3.4V9.6H4V20Zm1.7-12a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm4.2 12h3.4v-5.7c0-2.8 3.6-3.1 3.6 0V20h3.4v-6.2c0-5.1-5-5.2-7.1-3.1V9.6H9.9Z"/></svg></a>
+            <a href="https://github.com/acarva203" aria-label="Aishwari on GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.2-3.2 0 0 1-.3 3.3 1.2a11.2 11.2 0 0 1 6 0C17.6 4.8 18.6 5 18.6 5c.7 1.8.3 3 .2 3.3.8.8 1.2 2 1.2 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.2c0 .4.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"/></svg></a>
+          </div>
+        </div>
+        <form id="message-form" method="post" action="https://api.web3forms.com/submit">
+          <input type="hidden" name="access_key" value="72ff3b51-d1e2-4622-82b4-6e4988f2cd51">
+          <input type="hidden" name="subject" value="New message from your portfolio">
+          <input type="hidden" name="from_name" value="Portfolio contact form">
+          <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label>Your name<input type="text" required name="name" autocomplete="name" maxlength="100" pattern=".*\S.*" title="Enter your name"></label>
+          <label>Your email<input type="email" required name="email" autocomplete="email" maxlength="254"></label>
+          <label>Message<textarea name="message" rows="4" required maxlength="3500"></textarea></label>
+          <div class="send">
+            <button type="submit">Send message</button>
+            <p role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </section>
+    </div>
   </main>
+  <footer class="wrap">
+    <a href="#top" class="back">Back to top</a>
+    <span>Aishwari Sirur</span>
+  </footer>
   <script src="figure.js"></script>
   <script src="pose.js"></script>
   <script src="intro.js"></script>
+  <script src="portfolio.js"></script>
 </body>
 </html>

@@ -1,0 +1,85 @@
+@font-face {
+  font-family: Philosopher;
+  src: url(Philosopher-Bold.ttf) format('truetype');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+* { box-sizing: border-box; }
+:root {
+  color-scheme: light;
+  --ink: #151626;
+  --tint: #434558;
+  --accent: #424dc2;
+  --face: Philosopher, Georgia, serif;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: var(--ink);
+}
+body, h1, p { margin: 0; }
+::selection { color: white; background: var(--accent); }
+
+.stage {
+  position: relative;
+  height: clamp(17rem, 27.5vw, 28rem);
+  isolation: isolate;
+  overflow: hidden;
+}
+.stage:not(.ready) .scene { display:none; }
+.stage:not(.ready) #message {
+  position:relative;
+  opacity:1;
+  padding: 3rem 8%;
+  font-size:clamp(1.6rem,4.45vw,4.2rem);
+}
+.scene {
+  user-select: none;
+  pointer-events: none;
+  overflow: hidden;
+  position: absolute;
+  inset: 0;
+}
+#word {
+  font: 700 12.6vw/1 var(--face);
+  white-space: nowrap;
+  letter-spacing: -.004em;
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: 0;
+  color: var(--ink);
+  font-kerning: normal;
+}
+#word > span {
+  position: relative;
+  display: block;
+  width: fit-content;
+}
+#anchor { display: inline-block; width: 0; height: 0; }
+#word > span::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  left: -.18em;
+  right: -.24em;
+  height: .095em;
+  bottom: .092em;
+  background: radial-gradient(ellipse, #17193027, #17193010 50%, transparent 72%);
+  filter: blur(.015em);
+  z-index: -1;
+}
+#actor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+#message {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  font: 700 4vw/1.08 var(--face);
+  letter-spacing: -.009em;
+  text-wrap: balance;
+}
+#message span { display: block; white-space: nowrap; }

@@ -2,12 +2,21 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 2rem;
   scrollbar-color: #8e91a8 #f8f8fd;
+  --page-light: #ffffff;
+  --page-top: #f4f5fc;
+  --page-middle: #e7ebfb;
+  --page-bottom: #c7d1f5;
+  --page-rule: #3b467635;
 }
 body {
-  background:
-    radial-gradient(ellipse 85% 50% at 37% 7%, #ffffff 0, #fcfcff 42%, transparent 83%) top / 100% 62rem no-repeat,
-    linear-gradient(158deg, #f3f4fa 0%, #e9ebf7 54%, #f7f8fc 84%) top / 100% 58rem no-repeat,
-    #f7f8fc;
+  min-height: 100vh;
+  /* Both layers follow the document as the experience panels open and close. */
+  background-color: var(--page-bottom);
+  background-image:
+    radial-gradient(ellipse 76% 29% at 35% 3%, var(--page-light) 6%, transparent 100%),
+    linear-gradient(164deg, var(--page-top), var(--page-middle) 44%, var(--page-bottom));
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
   font-size: 1rem;
   line-height: 1.5;
   letter-spacing: -.012em;
@@ -68,7 +77,7 @@ nav a:last-child:hover, .send button:hover { background: #373d76; text-decoratio
 .introduction {
   min-height: 3.75rem;
   padding-block: .5rem;
-  border-bottom: 1px solid #c7cada;
+  border-bottom: 1px solid var(--page-rule);
   color: var(--tint);
   font-weight: 500;
   font-size: clamp(.96rem,1.22vw,1.25rem);
@@ -238,14 +247,14 @@ summary:hover .toggle, summary:focus-visible .toggle { background:var(--ink); co
 #refresh:disabled { opacity:.55; cursor:progress; }
 .sun, [data-theme="dark"] .moon {display:none}
 [data-theme="dark"] .sun {display:block}
-#repo-list { margin-top: 1rem; border-top: 1px solid #ced1df; }
+#repo-list { margin-top: 1rem; border-top: 1px solid var(--page-rule); }
 #repo-list a {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   gap: .75rem;
   padding: .78rem 0;
-  border-bottom: 1px solid #ced1df;
+  border-bottom: 1px solid var(--page-rule);
 }
 #repo-list span:first-child { font-weight: 500; overflow-wrap: anywhere; }
 #repo-list span:last-child { font-size: .875rem; color: var(--tint); text-align:right; }
@@ -275,7 +284,7 @@ textarea { min-height: 8rem; max-height: 24rem; resize: vertical; }
 .send button:disabled { opacity: .75; cursor: progress; }
 .send p { font-size: .94rem; color: #28462c; }
 .send p.failure { color: #852442; }
-footer { border-top: 1px solid #d2d5e5; padding-block: 1.25rem 2.25rem; }
+footer { border-top: 1px solid var(--page-rule); padding-block: 1.25rem 2.25rem; }
 footer span { font-size: 1.4rem; }
 .back { font-size: .94rem; font-weight: 500; }
 @media (max-width: 68rem) {
@@ -357,19 +366,17 @@ footer span { font-size: 1.4rem; }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
+  --page-light: #2e3151;
+  --page-top: #20233e;
+  --page-middle: #191d35;
+  --page-bottom: #0b0d19;
+  --page-rule: #bbc5ff40;
   --ink: #f5f5ff;
   --tint: #caccdf;
   --accent: #c4caff;
   scrollbar-color: #8287a5 #10111e;
 }
-[data-theme="dark"] body {
-  background:
-    radial-gradient(ellipse 68% 45% at 38% 10%, #272942, transparent 98%) top / 100% 66rem no-repeat,
-    linear-gradient(165deg, #151629, #1a1d31 50%, #10111e 96%) top / 100% 50rem no-repeat,
-    #10111e;
-}
 [data-theme="dark"] ::selection { color: #141629; }
-[data-theme="dark"] :is(.introduction,#repo-list,#repo-list a,footer) { border-color:#40435b; }
 [data-theme="dark"] #theme { border-color:#575c7b; }
 [data-theme="dark"] :is(#control,#refresh,#theme,.social a):hover { background:#343851; }
 [data-theme="dark"] :is(nav a:last-child,.send button,summary:hover .toggle,summary:focus-visible .toggle) {

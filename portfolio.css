@@ -98,6 +98,7 @@ nav a:last-child:hover, .send button:hover { background: #373d76; text-decoratio
 .school h3 { font-size:clamp(1.5rem,2.15vw,2rem); line-height:1.15; margin-bottom: .7rem; text-wrap:balance; }
 .school p { color: var(--tint); font-size:clamp(1rem,1.2vw,1.16rem); }
 .school .years { margin-top:.8rem; font-size: .96rem; font-variant-numeric: tabular-nums; }
+.school .scenelet { display: block; width: min(95%,16rem); height:auto; margin-top:1.25rem; }
 .background-info > section { min-width: 0; }
 .stack {
   --overlap: 1.65rem;
@@ -154,8 +155,19 @@ summary:hover .toggle, summary:focus-visible .toggle { background:var(--ink); co
   padding-bottom: clamp(2rem,3vw,3rem);
   align-items: center;
 }
+.scenelet {
+  display: block;
+  padding: 0;
+  width: min(100%,13.5rem);
+  border-radius: .8rem;
+  background: transparent;
+  touch-action: manipulation;
+  user-select: none;
+}
+.scenelet:disabled { cursor: default; opacity: 1; }
+.scenelet canvas { display: block; width: 100%; height: auto; }
 .description {
-  grid-column: 1/-1;
+  grid-column: 2;
   max-width: 58ch;
   line-height: 1.55;
   font-size: clamp(1rem,1.2vw,1.16rem);
@@ -277,7 +289,8 @@ footer span { font-size: 1.4rem; }
 }
 @media (max-width: 55rem) {
   .background-info { grid-template-columns: 1fr; gap: 2.75rem; }
-  .school { position: relative; padding:0; margin-top:1.3rem; }
+  .school { position: relative; padding:0; margin-top:1.3rem; padding-right:34%; }
+  .school .scenelet { position: absolute; right:0; top:50%; transform:translateY(-50%); width:min(32%,12rem); margin:0; }
   h1 { font-size: 1.4rem; }
   h1 a::before { display:none; }
   nav { font-size:.94rem; }
@@ -307,9 +320,10 @@ footer span { font-size: 1.4rem; }
   .introduction { font-size:.9rem; }
   #control { font-size:.875rem; padding-inline:.6rem; margin-right:-.6rem; gap:.32rem; }
   .background-info { margin-top: 1.8rem; gap:2rem; }
-  .school { margin-top:1rem; }
+  .school { margin-top:1rem; padding-right:30%; }
   .school h3 { font-size:1.36rem; }
   .school .years { margin-top:.4rem; }
+  .school .scenelet { width:31%; }
   .stack { --inset: 1.25rem; --overlap: 1.2rem; }
   summary { grid-template-columns: 1fr 2rem; gap: .4rem .6rem; padding-block: 1.35rem; }
   .toggle { width:2rem; grid-area: 1 / 2 / 4 / 3; }
@@ -317,6 +331,7 @@ footer span { font-size: 1.4rem; }
   .position { grid-area:2/1; font-size:1rem; }
   .dates { grid-area:3/1; text-align:left; }
   .story { display: flow-root; padding-bottom:1.5rem; }
+  .story .scenelet { float:right; width:clamp(6.25rem,30%,8rem); margin:0 0 .25rem .6rem; }
   .skills { gap: 1.6rem .6rem; }
   .skills li { font-size: .875rem; }
   .skills svg { width:2.05rem; height:2.05rem; }
@@ -337,6 +352,8 @@ footer span { font-size: 1.4rem; }
   h2 { font-size: 2rem; }
   .sync { font-size:.82rem; }
   .school { padding-right:0; }
+  .school .scenelet { top:auto; bottom:0; transform:none; width:27%; }
+  .school p { max-width:74%; }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;

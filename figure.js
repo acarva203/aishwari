@@ -23,9 +23,9 @@ function createFigure(canvas) {
   }
 
   // Slightly elevated camera. Depth goes toward the viewer.
-  function project([x,y,z]) {
-    return [originX + x * unit, floorY - (y * .994 - z * .109) * unit,
-            (z * .994 + y * .109) * unit];
+  function project([x,y,z], origin = originX, floor = floorY, scale = unit) {
+    return [origin + x * scale, floor - (y * .994 - z * .109) * scale,
+            (z * .994 + y * .109) * scale];
   }
 
   function rod(start, end, radius, pearl = false) {
@@ -146,5 +146,5 @@ function createFigure(canvas) {
     ink.putImageData(pixels,0,0);
     context.drawImage(cache,0,0);
   }
-  return {resize,draw};
+  return {resize,draw,project};
 }

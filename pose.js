@@ -94,9 +94,61 @@ function greeting(t) {
   return {head,shoulder,hip,arms,legs};
 }
 
+// Keep each elbow out to the side as its hand arcs forward and overhead.
+// The elbow sits on the circle where the two equal-length bones meet.
+function liftingArm(shoulder, hand, side) {
+  const reach = hand.map((p,i) => p - shoulder[i]);
+  const length = Math.hypot(...reach);
+  const axis = reach.map(d => d / length);
+  const outward = [side, -.54, -.26];
+  const dot = outward.reduce((sum,d,i) => sum + d*axis[i], 0);
+  const bend = outward.map((d,i) => d - dot*axis[i]);
+  const radius = Math.sqrt(Math.max(0, .392**2 - (length/2)**2));
+  const scale = radius / Math.hypot(...bend);
+  const elbow = shoulder.map((p,i) => p + reach[i]/2 + bend[i]*scale);
+  return [elbow,hand];
+}
+
 const RELEASE = 2.35;
 const START = .97;
-const END = 3.96;
+const REACH = 3.92;
+const GRIP = 4.27;
+const RAISED = 4.91;
+const END = 5.24;
+
+function liftSign(t) {
+  const reach = ease(t,REACH,GRIP);
+  const lift = ease(t,GRIP,RAISED);
+  const dip = 1 - ease(t,4.31,4.80);
+  const bounce = ease(t,4.68,RAISED) - ease(t,RAISED,5.18);
+  const hip = [-.036*dip,.5-.142*dip+.015*bounce,0];
+  const shoulder = [-.034-.029*dip,.94-.20*dip+.024*bounce,.095*dip];
+  const head = [shoulder[0]-.03*dip,shoulder[1]+.325+.018*dip,.035+.15*dip];
+  const legs = [plant(hip,[.17,.026],-1,1),plant(hip,[-.246,.026],1,1)];
+  // Let the knees bend out and forward during the pickup, feet planted.
+  legs.forEach(([knee],i) => {
+    knee[0] += (i ? -.103 : .103)*dip;
+    knee[2] += .13*dip;
+  });
+  const swing = Math.sin(Math.PI*lift);
+  const tilt = .066*lift - .095*swing + .047*bounce - .022*(ease(t,4.94,5.08)-ease(t,5.08,END));
+  const hands = [1,-1].map(side => {
+    const grip = side * .316;
+    const palm = [shoulder[0]+grip,.235+1.34*lift+.043*bounce+grip*tilt,
+                  .095+.21*dip+.36*swing];
+    return liftingArm(shoulder,palm,side);
+  });
+  const pose = {head,shoulder,hip,arms:hands,legs};
+  if (t >= GRIP) return pose;
+
+  // Swing the waving hand around the outside of the head, then take hold.
+  const bend = blendPose(greeting(t),pose,reach);
+  const sweep = Math.sin(Math.PI*reach);
+  bend.arms[1][0][0] -= .10*sweep;
+  bend.arms[1][1][0] -= .25*sweep;
+  return bend;
+}
+
 function choreography(t, travel) {
   const firstPush = .09*ease(t,.38,.57)-.066*ease(t,.61,.88);
   const fraction = clamp((t-START)/(RELEASE-START));
@@ -104,9 +156,12 @@ function choreography(t, travel) {
   const speed = 1.74*(travel-.024)/(RELEASE-START);
   const coast = Math.max(0,t-RELEASE);
   const strideLength = travel/Math.max(3,Math.round(travel/1.55));
-  const pose = t<2.69
-    ? blendPose(pushingPose(t,distance,strideLength),greeting(t),ease(t,RELEASE,2.69))
-    : greeting(t);
+  let pose;
+  if (t < 2.69) {
+    pose = blendPose(pushingPose(t,distance,strideLength),greeting(t),ease(t,RELEASE,2.69));
+  } else {
+    pose = t < REACH ? greeting(t) : liftSign(t);
+  }
   // Swing the closer hand down past the hip during the turn.
   if (coast>0 && coast<.34) {
     const sweep = Math.sin(Math.PI*coast/.34);
@@ -120,6 +175,8 @@ function choreography(t, travel) {
     pose,
     name: distance+speed*coast+Math.max(0,9-speed)*coast*ease(coast,0,.26),
     character: distance + 1.13*(1-Math.pow(1-clamp(coast/.32),2)),
-    reveal: ease(t,2.39,2.94)
+    reveal: ease(t,2.39,2.94),
+    // The prop starts edge-on and tips toward the reader as it clears the head.
+    signPitch: 90*(1-ease(t,GRIP,RAISED))
   };
 }

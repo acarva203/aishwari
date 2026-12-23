@@ -25,11 +25,18 @@ body, h1, p { margin: 0; }
   overflow: hidden;
 }
 .stage:not(.ready) .scene { display:none; }
+.stage:not(.ready) {
+  display: flex;
+  align-items: center;
+  gap: 6%;
+  padding-inline: 7%;
+  height: auto;
+  min-height: clamp(15rem,27.5vw,28rem);
+}
 .stage:not(.ready) #message {
   position:relative;
   opacity:1;
-  padding: 3rem 8%;
-  font-size:clamp(1.6rem,4.45vw,4.2rem);
+  font-size:clamp(1.15rem,4.1vw,4.2rem);
 }
 .scene {
   user-select: none;
@@ -83,3 +90,54 @@ body, h1, p { margin: 0; }
   text-wrap: balance;
 }
 #message span { display: block; white-space: nowrap; }
+
+/* The bottom edge is pinned to the two hands. The lettering stays real text. */
+#internship-sign {
+  display: grid;
+  flex: none;
+  gap: .32em;
+  width: clamp(11.5rem,24vw,21rem);
+  padding: .77em .66em .83em;
+  color: var(--ink);
+  background: linear-gradient(165deg, #fff, #f2f5ff);
+  border: clamp(1.5px,.14vw,2.5px) solid var(--accent);
+  border-radius: .52em;
+  box-shadow: 0 .14em .12em #24347424, 0 .34em .8em #1f295b12;
+  text-align: center;
+  text-decoration: none;
+  font-size: clamp(.86rem,1.24vw,1.2rem);
+  line-height: 1.23;
+  font-weight: 500;
+  letter-spacing: -.01em;
+  text-wrap: balance;
+  transform-origin: 50% 100%;
+}
+[data-theme="dark"] #internship-sign {
+  background: linear-gradient(165deg, #363e67, #272d50);
+  box-shadow: 0 .2em .58em #080c2355;
+}
+#internship-sign strong {
+  font: 700 1.68em/1 var(--face);
+  letter-spacing: -.025em;
+  white-space: nowrap;
+}
+#internship-sign span { color: var(--accent); }
+#internship-sign:is(:hover,:focus-visible) span {
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}
+.stage.ready #internship-sign {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+}
+.stage.ready #internship-sign.raised { visibility: visible; }
+@media (max-width: 40rem) {
+  #internship-sign {
+    width: clamp(7.9rem,37vw,11.5rem);
+    font-size: clamp(.75rem,3.05vw,.86rem);
+    padding: .62em .46em .74em;
+  }
+  #internship-sign strong { font-size: 1.44em; }
+}

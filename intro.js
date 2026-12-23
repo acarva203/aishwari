@@ -4,6 +4,7 @@
 const main = document.querySelector('.stage');
 const word = document.querySelector('#word');
 const statement = document.querySelector('#message');
+const sign = document.querySelector('#internship-sign');
 const controls = document.querySelector('.actions');
 const button = document.querySelector('#control');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -17,8 +18,11 @@ let inView = true;
 function layoutStage() {
   const w = main.clientWidth, h = main.clientHeight;
   const stacked = w < 640;
-  const font = Math.min(w / (stacked ? 5.14 : 8.21), h / (stacked ? 3.34 : 1.88), 300);
-  const unit = font*.66;
+  const signWidth = sign.offsetWidth, signHeight = sign.offsetHeight;
+  // Include the high corner at peak lift and leave room below for Replay.
+  const maxUnit = (h - signHeight - signWidth*.06 - 42)/1.6;
+  const unit = Math.min(w*.66/(stacked ? 5.14 : 8.21), h*.66/(stacked ? 3.34 : 1.88), maxUnit);
+  const font = unit/.66;
   word.style.transform = 'none';
   word.style.fontSize = font+'px';
   word.innerHTML = '<span><i id="anchor"></i>Aishwari' +
@@ -27,10 +31,17 @@ function layoutStage() {
   const x = (w-width+.77*unit)/2;
   const y = h*.5 + unit*(stacked ? -.125 : .608);
   const offsetY = document.querySelector('#anchor').getBoundingClientRect().top - main.getBoundingClientRect().top;
-  const actorEnd = Math.min(w*.875, w/2 + width*.5 - .05*unit);
+  // Reserve space for the full, slightly tilted sign, even at phone widths.
+  const margin = Math.min(.059*w,110);
+  const actorEnd = Math.min(w*.875, w/2 + width*.5 - .05*unit,
+                            w - margin - signWidth/2);
+  const endY = Math.min(h-30, Math.max(h*.5 + unit*.77 + signHeight*.42,
+                                       unit*1.6 + signHeight + signWidth*.06 + 10));
   const distance = (actorEnd-x)/unit-1.13;
   actor.resize(unit,window.devicePixelRatio);
-  const lines = stacked
+  const lines = w < 440
+    ? ['Product manager','seeking to bridge','the gap between','AI agents and','the people they','can help.']
+    : stacked
     ? ['Product manager','seeking to bridge','the gap between','AI agents and the','people they can help.']
     : ['Product manager seeking to','bridge the gap between AI agents','and the people they can help.'];
   statement.replaceChildren(...lines.map((line,i) => {
@@ -40,26 +51,44 @@ function layoutStage() {
   }));
   statement.style.width = 'max-content';
   statement.style.fontSize = '100px';
-  const textX = Math.max(.075*w, w/2 - width*.54);
-  const available = actorEnd - unit*.86 - textX;
+  const textX = stacked ? margin : Math.max(margin, w/2 - width*.54);
+  const available = actorEnd - signWidth/2 - Math.max(.04*w,23) - textX;
   const bounds = statement.getBoundingClientRect();
   const size = Math.min(available/bounds.width*100, h*.68/bounds.height*100, 104);
   statement.style.fontSize = size + 'px';
   statement.style.left = textX + 'px';
   const messageHeight = statement.getBoundingClientRect().height;
   statement.style.top = (h*.5-messageHeight/2)+'px';
-  layout = {w,h,x,y,unit,distance,offsetY,stacked};
+  layout = {w,x,y,unit,distance,offsetY,endY,signWidth,signHeight};
+}
+
+function drawSign(pose, pitch, location, floor, seconds) {
+  const showing = seconds > GRIP;
+  sign.classList.toggle('raised',showing);
+  if (sign.inert !== (seconds < RAISED)) sign.inert = seconds < RAISED;
+  if (!showing) return;
+
+  // The renderer and the sign share one camera. The projected hands determine
+  // the midpoint and angle of the board's lower edge, including the rebound.
+  const {unit,signWidth,signHeight} = layout;
+  const [right,left] = pose.arms.map(([,palm]) => actor.project(palm,location,floor,unit));
+  const roll = Math.atan2(right[1]-left[1],right[0]-left[0]);
+  const x = (right[0]+left[0]-signWidth)/2;
+  const y = (right[1]+left[1])/2 - signHeight + .012*unit;
+  const rotation = pitch ? ' rotateX('+pitch+'deg)' : '';
+  sign.style.transform = 'translate('+x+'px,'+y+'px) rotate('+roll+'rad)'+rotation;
 }
 
 function draw(seconds) {
-  const {w,h,x,y,unit,distance,offsetY,stacked} = layout;
-  const {pose,name,character,reveal} = choreography(seconds,distance);
+  const {w,x,y,unit,distance,offsetY,endY} = layout;
+  const {pose,name,character,reveal,signPitch} = choreography(seconds,distance);
   const nameX = x+unit*name;
   word.style.visibility = nameX > w || seconds >= END ? 'hidden' : 'visible';
   word.style.transform = 'translate3d('+nameX+'px,'+(y-offsetY)+'px,0)';
-  const endY = h*.5 + unit*.77;
-  const floor = stacked ? mix(y,endY,ease(seconds,2.32,2.7)) : y;
-  actor.draw(pose,x+character*unit,floor,unit);
+  const floor = mix(y,endY,ease(seconds,2.32,2.7));
+  const location = x+character*unit;
+  actor.draw(pose,location,floor,unit);
+  drawSign(pose,signPitch,location,floor,seconds);
   statement.style.opacity = reveal;
 }
 
@@ -84,7 +113,7 @@ function tick(now) {
 }
 
 function replayWhenVisible() {
-  if (!inView || document.hidden || reduced.matches) return;
+  if (!inView || document.hidden || reduced.matches || document.activeElement === sign) return;
   if (due || resumeOnReturn) play();
 }
 
@@ -131,6 +160,7 @@ function init() {
   main.classList.add('ready');
   layoutStage();
   button.addEventListener('click',() => playing ? pause() : play());
+  sign.addEventListener('blur',replayWhenVisible);
   reduced.addEventListener('change',preferMotion);
   window.addEventListener('resize',() => { layoutStage(); draw(time); });
   const observer = new IntersectionObserver(([entry]) => {
@@ -152,5 +182,7 @@ function init() {
 document.fonts.load('700 80px Philosopher').then(init).catch(() => {
   main.classList.remove('ready');
   controls.hidden = true;
+  sign.inert = false;
+  sign.style.transform = '';
   statement.textContent = intro;
 });

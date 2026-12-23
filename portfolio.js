@@ -293,57 +293,6 @@ themeButton.addEventListener('click',() => {
 systemTheme.addEventListener('change',() => { if (!chosenTheme) applyTheme(); });
 applyTheme();
 
-// Keep one announcement in the accessibility tree, including when paused.
-function setupAvailability() {
-  const banner = document.querySelector('.availability');
-  const windowEl = banner.querySelector('.ticker-window');
-  const track = banner.querySelector('.ticker-track');
-  const message = track.firstElementChild;
-  const toggle = banner.querySelector('.ticker-control');
-  let paused = false;
-
-  function sizeTrack() {
-    if (!banner.classList.contains('is-scrolling')) return;
-    const width = message.getBoundingClientRect().width;
-    if (!width) return;
-    const copies = Math.ceil(windowEl.clientWidth / width) + 1;
-    while (track.childElementCount < copies) {
-      const copy = message.cloneNode(true);
-      copy.setAttribute('aria-hidden','true');
-      track.append(copy);
-    }
-    while (track.childElementCount > copies) track.lastElementChild.remove();
-    track.style.setProperty('--copies',copies);
-  }
-
-  function update() {
-    const scrolling = !paused && !reduced.matches;
-    banner.classList.toggle('is-scrolling',scrolling);
-    toggle.hidden = reduced.matches;
-    const label = scrolling ? 'Pause internship banner' : 'Resume internship banner';
-    toggle.setAttribute('aria-label',label);
-    toggle.title = label;
-    if (scrolling) sizeTrack();
-    else track.replaceChildren(message);
-  }
-
-  function updateVisibility() {
-    banner.classList.toggle('is-away',document.hidden || !inView);
-  }
-  let inView = true;
-  new IntersectionObserver(([entry]) => {
-    inView = entry.isIntersecting;
-    updateVisibility();
-  }).observe(banner);
-  document.addEventListener('visibilitychange',updateVisibility);
-  new ResizeObserver(sizeTrack).observe(windowEl);
-  toggle.addEventListener('click',() => { paused = !paused; update(); });
-  reduced.addEventListener('change',update);
-  updateVisibility();
-  update();
-}
-setupAvailability();
-
 const feedStatus = document.querySelector('#last-sync');
 const refreshButton = document.querySelector('#refresh');
 const refreshEvery = 180000;

@@ -1,6 +1,6 @@
 # Aishwari Sirur
 
-My portfolio brings together my work in product management, AI engineering and research. A small character pushes my name off the screen, then reappears as a reader, a programmer, a workshop leader and a presenter.
+My portfolio brings together my work in product management, AI engineering and research. A small character pushes my name off the screen, waves and lifts a sign about my Summer 2027 internship search. The character also appears as a reader, a programmer, a workshop leader and a presenter.
 
 ![Four stick figures turning a page, typing, leading a workshop and presenting a chart](previews/figures.gif)
 
@@ -8,7 +8,7 @@ My portfolio brings together my work in product management, AI engineering and r
 
 Open [index.html](index.html) locally in a browser. The site uses HTML, CSS and JavaScript with no package installation or build step. To serve it locally, run `python3 -m http.server 8000 --bind 127.0.0.1` in this directory and open [localhost](http://127.0.0.1:8000/).
 
-- The [intro animation](previews/intro.mp4) replays every three minutes when visible. You can pause it or replay it manually.
+- The [intro animation](previews/intro.mp4) replays every three minutes when visible. You can pause it or replay it manually. Select the sign to go to Contact. With reduced motion enabled, the character starts with the sign raised.
 - Expand an Experience entry to see the details. Hover over a figure, tap it or focus it and press Enter to play its gesture.
 - The site follows the system theme until you choose one. Reduced motion keeps the illustrations still.
 - The GitHub section checks for recent public repositories every three minutes while the tab is visible. It keeps saved links available offline.

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="350" viewBox="0 0 640 350">
+  <title>A lavender varsity sweater and a pleated coral skirt hanging in a wardrobe</title>
+  <defs>
+    <linearGradient id="inside" x2="0" y2="1">
+      <stop stop-color="#777dc1"/><stop offset=".38" stop-color="#a5a9e3"/><stop offset="1" stop-color="#dad9fb"/>
+    </linearGradient>
+    <linearGradient id="metal" x2="0" y2="1">
+      <stop stop-color="#999fcc"/><stop offset=".35" stop-color="#f6f9ff"/><stop offset="1" stop-color="#6d74af"/>
+    </linearGradient>
+    <linearGradient id="knit" x1="0" y1=".3" x2="1" y2=".8">
+      <stop stop-color="#625caa"/><stop offset=".38" stop-color="#8276ca"/><stop offset="1" stop-color="#5759aa"/>
+    </linearGradient>
+    <linearGradient id="pleats" x1=".25" y1="0" x2=".5" y2="1">
+      <stop stop-color="#f5968f"/><stop offset="1" stop-color="#ffc0a4"/>
+    </linearGradient>
+    <path id="top" d="M174 92L184 91Q185 96 188 101L205 92 222 101Q225 96 226 91L236 92 270 109Q278 113 282 121L310 174 274 200 257 181 262 282Q205 294 148 282L153 181 136 200 100 174 128 121Q132 113 140 109Z"/>
+    <path id="collar" d="M179 92C183 108 195 119 205 119S227 108 231 92"/>
+    <clipPath id="neck">
+      <path d="M179 40H231V94Q229 103 223 110H187Q181 103 179 94Z"/>
+    </clipPath>
+    <path id="skirt" d="M364 125H499Q506 188 548 264Q433 310 315 264Q357 188 364 125Z"/>
+    <clipPath id="hem"><use href="#skirt"/></clipPath>
+    <g id="hanger" stroke-linejoin="round" stroke-linecap="round" fill="none">
+      <path d="M-13 65C-15 39 18 45 13 64 10 74 0 70 0 80v7" stroke="#383d72" stroke-width="5"/>
+      <path d="M0 86Q-4 89-76 124H76Q3 87 0 86Z" stroke="#9f6a70" stroke-width="10"/>
+      <path d="M0 83Q-4 86-76 121H76Q3 84 0 83Z" stroke="#ffd39e" stroke-width="8"/>
+    </g>
+    <g id="star">
+      <path d="M0-13Q2-2 11 0 2 2 0 13-2 2-11 0-2-2 0-13" fill="#fff2be"/>
+    </g>
+    <g id="clip">
+      <rect width="13" height="25" x="-7" y="114" rx="4" fill="#484b76"/>
+      <rect width="8" height="19" x="-5" y="116" rx="3" fill="#d1d3e2"/>
+    </g>
+    <pattern id="rib" patternUnits="userSpaceOnUse" width="6" height="8">
+      <path stroke="#c1beef" d="M3 0v8" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <path d="M0 0h640v350H0z" fill="url(#inside)"/>
+  <path d="M0 0h640l-60 22H60z" fill="#565c9b"/>
+  <path d="M0 350h640l-60-43H60z" fill="#928ec7"/>
+  <path d="M0 0l60 22v285L0 350zm640 0-60 22v285l60 43" fill="#6369a8"/>
+  <path d="M0 332h640v18H0z" fill="#bbbde9"/>
+  <path d="M0 337h640v13H0z" fill="#767bb8"/>
+  <path d="M30 51h580v14H30z" fill="#3c4273" opacity=".3"/>
+  <path d="M30 46h580v13H30z" fill="url(#metal)"/>
+  <path d="M0 0h23v350H0zm617 0h23v350h-23z" fill="#454d8f"/>
+  <path d="M23 0h10v350H23zm584 0h10v350h-10z" fill="#949ad4"/>
+  <rect x="10" y="141" width="9" height="72" rx="4.5" fill="url(#metal)"/>
+  <rect x="621" y="141" width="9" height="72" rx="4.5" fill="url(#metal)"/>
+  <g opacity=".24" fill="#333669" transform="translate(8 10)">
+    <use href="#top"/><use href="#skirt"/>
+  </g>
+  <use href="#hanger" x="431"/>
+  <use href="#top" stroke="#3c4080" stroke-width="3" stroke-linejoin="round" fill="url(#knit)"/>
+  <use href="#collar" fill="#41417f"/>
+  <g clip-path="url(#neck)"><use href="#hanger" x="205"/></g>
+  <use href="#collar" fill="none" stroke="#eee9ff" stroke-width="11"/>
+  <use href="#collar" fill="none" stroke="#e89795" stroke-width="3"/>
+  <path d="M112 162l34 25m-41-16 34 25m159-34-34 25m41-16-34 25" fill="none" stroke="#e3dfff" stroke-width="5"/>
+  <path d="M152 181l19-29-9 111h-11zm105 0-13-24 4 105h11z" fill="#44448d" opacity=".52"/>
+  <path d="M148 262q57 12 114 0v20q-57 12-114 0z" fill="#504f9d"/>
+  <path d="M148 262q57 12 114 0v20q-57 12-114 0z" fill="url(#rib)" opacity=".52"/>
+  <path d="M149 263q56 12 112 0" stroke="#f5eaff" stroke-width="4" fill="none"/>
+  <g transform="translate(227 173)">
+    <circle r="17" fill="#dddafa"/><circle r="13" fill="#45458c"/><use href="#star"/>
+  </g>
+  <use href="#skirt" fill="url(#pleats)" stroke="#a45171" stroke-width="3"/>
+  <g clip-path="url(#hem)" fill="#c95e79" opacity=".72">
+    <path d="m378 141-58 146h34zm23-1-42 147 33 9zm22 0-20 155h28zm19 0 1 156 28-2zm22 0 17 155h31zm22 0 32 145h33z"/>
+  </g>
+  <path d="M364 125h135l3 19q-70 8-141 0z" fill="#c36279"/>
+  <path d="M377 138h110m-164 119q108 43 217 0" fill="none" stroke="#fff3ce" stroke-dasharray="4 5" stroke-width="2"/>
+  <circle cx="389" cy="135" r="4" fill="#ffe8ad"/>
+  <use href="#clip" x="375"/><use href="#clip" x="487"/>
+  <use href="#star" x="86" y="131"/><use href="#star" x="565" y="104"/>
+  <use href="#star" transform="translate(101 273) scale(.75)"/>
+  <use href="#star" transform="translate(567 217) scale(.63)"/>
+  <use href="#star" transform="translate(328 88) scale(.58)"/>
+</svg>

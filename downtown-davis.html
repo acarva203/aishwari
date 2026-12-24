@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+    let chosenTheme;
+    try { chosenTheme = localStorage.getItem('aishwari-theme'); } catch {}
+    document.documentElement.dataset.theme = chosenTheme || (systemTheme.matches ? 'dark' : 'light');
+  </script>
+  <title>Reviving Downtown Davis · Aishwari Sirur</title>
+  <meta name="description" content="I led a team of ten studying how business owners and the City of Davis could work together to bring customers downtown.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="stylesheet" href="intro.css">
+  <link rel="stylesheet" href="portfolio.css">
+  <link rel="stylesheet" href="studies.css">
+</head>
+<body id="top">
+  <a href="#case" class="skip">Skip to case study</a>
+  <header class="wrap masthead">
+    <div class="brand"><a href="index.html">Aishwari Sirur</a></div>
+    <nav aria-label="Case study">
+      <a href="index.html#case-studies">Case studies</a>
+      <a href="#research">Research</a>
+      <a href="#proposals">Proposals</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <button id="theme" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M21 14A9.5 9.5 0 0 1 10 3a9.25 9.25 0 1 0 11 11Z"/>
+      </svg>
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.1"/>
+        <path d="M12 2v2.3M12 19.7V22M2 12h2.3M19.7 12H22M4.9 4.9l1.6 1.6m11 11 1.6 1.6m0-14.2-1.6 1.6m-11 11-1.6 1.6"/>
+      </svg>
+    </button>
+  </header>
+  <main id="case" class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div class="intro">
+        <h1 id="title">Reviving<br>Downtown Davis</h1>
+        <p>A café owner sets the hours. The city lights the sidewalk. I led a team of ten studying how business owners and the City of Davis could work together to grow downtown sales.</p>
+      </div>
+      <dl class="byline">
+        <div><dt>My role</dt><dd>Team lead, project management and analysis</dd></div>
+        <div><dt>Project</dt><dd>UC Davis · MGT 120 · Winter 2026</dd></div>
+        <div><dt>Duration</dt><dd>10 weeks</dd></div>
+      </dl>
+      <figure class="hero-art street" data-view="lighting">
+        <div class="scene-frame">
+          <img src="downtown-davis.svg" width="640" height="350" alt="A downtown café, a parking sign and a lit walkway at dusk.">
+          <i class="locator" aria-hidden="true"></i>
+        </div>
+        <div hidden class="choice" role="group" aria-label="Explore city responsibilities">
+          <button type="button" data-view="permits" aria-pressed="false">Permits</button>
+          <button type="button" data-view="parking" aria-pressed="false">Parking</button>
+          <button type="button" data-view="lighting" aria-pressed="true">Lighting</button>
+        </div>
+        <figcaption aria-live="polite">
+          <span data-for="permits" hidden>Before a shop can open, an owner may have to submit the same plans to several city departments.</span>
+          <span data-for="parking" hidden>For a family heading to dinner, the wait can start while they’re still circling the block.</span>
+          <span data-for="lighting">A dark stretch of sidewalk can cut a visit short even when the shops are still open.</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="split" id="research" aria-labelledby="research-title">
+      <div class="copy">
+        <h2 id="research-title">Would staying open later help?</h2>
+        <p>We started with a wave of downtown business closures. I managed the project, interviewed local owners in person and completed <strong>20+ analyses</strong> for our final presentation.</p>
+        <p>In our student survey, <strong>59 of 97</strong> respondents said they were usually downtown at 5 pm or later. Many shops were already closing by six.</p>
+        <p>Staying open looked promising. Then we mapped a family’s trip to dinner. Long before the restaurant could offer a table, the family had to find parking and feel comfortable walking there after dark.</p>
+        <details>
+          <summary>How we analyzed the problem <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7v14"/></svg></summary>
+          <p>I conducted about three in-person interviews with business owners. Our team combined interviews and surveys with customer journey maps and root cause analysis. We logged 36 pain points and compared the effort and potential benefit of addressing them.</p>
+          <p>We also mapped how a business gets a permit. Comparing what each department asked for helped us spot requests for the same information at different stages of review.</p>
+        </details>
+      </div>
+      <figure class="panel survey" aria-labelledby="survey-title">
+        <h3 id="survey-title">When students visit downtown</h3>
+        <p class="guide">Most common time of day for each respondent</p>
+        <ul class="bar-list">
+          <li><span>Before 9 am</span><i style="--share:1.03%"></i><strong>1</strong></li>
+          <li><span>9 am – noon</span><i style="--share:6.19%"></i><strong>6</strong></li>
+          <li><span>Noon – 5 pm</span><i style="--share:31.96%"></i><strong>31</strong></li>
+          <li><span>5 pm – 8 pm</span><i style="--share:45.36%"></i><strong>44</strong></li>
+          <li><span>After 8 pm</span><i style="--share:15.46%"></i><strong>15</strong></li>
+        </ul>
+        <figcaption>97 student responses · UC Davis, Winter 2026<br>Students reported their own routines. We didn’t measure foot traffic or purchases.</figcaption>
+      </figure>
+    </section>
+
+    <section class="split proposals" id="proposals" aria-labelledby="proposals-title">
+      <div class="copy">
+        <h2 id="proposals-title">Who could make the change?</h2>
+        <p>We mapped a Wednesday dinner shift at a local restaurant. The owner could try closing at 8&nbsp;pm instead of 6&nbsp;pm. Our proposal called for three extra student workers, so the restaurant would need enough new sales to cover six hours of extra labor.</p>
+        <p>The city had a different job. It could make it easier to open a business in the first place and help customers reach it after dark.</p>
+      </div>
+      <div class="decisions">
+        <h3>What we recommended to the city</h3>
+        <dl>
+          <div><dt>Permits</dt><dd>Give owners one place to submit plans and track reviews. We found overlapping requests across five departments.</dd></div>
+          <div><dt>Parking</dt><dd>Expand parking near downtown destinations and put accessible spaces on the ground floor of new garages.</dd></div>
+          <div><dt>Lighting</dt><dd>Light walking routes along the main streets, especially around busy gathering places like E Street Plaza.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="reflection" aria-labelledby="next-title">
+      <h2 id="next-title">What I’d test first</h2>
+      <div class="copy">
+        <p>Our project ended with recommendations. We didn’t measure a change in revenue.</p>
+        <p>I’d start with lighting along one evening walking route. It’s a smaller commitment than a garage, and we could compare it with a similar street where lighting stayed the same. I’d ask visitors how comfortable they felt walking back and track evening sales with participating businesses.</p>
+        <p>If more people walked past but sales stayed flat, I’d look at what got them through the door.</p>
+        <details class="credit">
+          <summary>Project and research credits <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7v14"/></svg></summary>
+          <p><strong>Local Businesses in Downtown Davis</strong><br>UC Davis, MGT 120, Team 5 · Winter 2026</p>
+          <p>I led our ten-person team. This case study draws on our final presentation, the team’s analysis of business and customer pain points, and the Students &amp; Downtown Davis survey.</p>
+          <p>The <a href="https://davisvanguard.org/2022/12/monday-morning-thoughts-the-city-needs-to-revitalize-the-downtown/">Davis Vanguard article on downtown revitalization</a> is the source of the Second Street photo on slide 10 of our presentation.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="back" href="index.html#case-studies"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> Case studies</a>
+    <a class="back" href="digital-closet.html">Digital Closet <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+  </footer>
+  <script src="studies.js"></script>
+</body>
+</html>

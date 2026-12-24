@@ -9,11 +9,13 @@ import subprocess
 from urllib.parse import urlsplit
 
 from api.stars import COUNTRIES, handler, star_totals
-from export import read, star_demo
+from export import IMAGES, STUDIES, read, star_demo
 
 ROOT = Path(__file__).resolve().parent
 PUBLIC = {"index.html", "favicon.svg", "Philosopher-Bold.ttf", "intro.css", "portfolio.css",
-          "figure.js", "pose.js", "intro.js", "portfolio.js", "stars.js"}
+          "figure.js", "pose.js", "intro.js", "portfolio.js", "stars.js", "studies.css", "studies.js"}
+PUBLIC.update(f"{study}.html" for study in STUDIES)
+PUBLIC.update(IMAGES)
 
 
 def local_settings():

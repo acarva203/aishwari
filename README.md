@@ -39,7 +39,7 @@ Edit the portfolio content in `index.html` and the layout and theme colors in `p
 
 Run `python3 export.py` to produce `build/Aishwari-portfolio.html`, `build/Aishwari-stars-preview.html` and the two case study pages with their assets embedded. Keep `downtown-davis.html` and `digital-closet.html` beside the exported homepage so the links work offline. The live GitHub feed and Web3Forms contact form need an internet connection. If you adapt the site, change the GitHub account, links and Web3Forms form ID to your own before accepting submissions.
 
-Education uses the [UC Davis wordmark](https://communicationsguide.ucdavis.edu/brand-guide/logos/uc-davis-wordmark) from the [campus homepage](https://www.ucdavis.edu/). The inline vector appears in blue on light backgrounds and gold on dark backgrounds.
+The homepage and both case studies share `aishwari-sirur.jpg` in the header. To update the portrait, replace the file with a square JPEG and rerun the export for offline copies.
 
 The Experience section uses the [Stanford Block S with tree](https://identity.stanford.edu/visual-identity/stanford-logos/block-s/), the [OpenAI Blossom](https://openai.com/brand/) and the [PAIRR project newsletter logo](https://pairrfeedback.substack.com/p/new-pairr-packet-free-resources-for). The files in `logos/` are served locally and embedded in the offline export.
 

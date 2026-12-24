@@ -31,15 +31,16 @@
   updateTheme();
   document.getElementById('theme').addEventListener('click',updateTheme);
   await document.fonts.ready;
-  function show(total,arrivals,countries=demo.countries) {
-    output.textContent='Local preview · '+total+' sample visitors';
+  let countries=14;
+  function show(total,arrivals) {
+    output.textContent='Local preview · '+total+' sample visitors · '+countries+' countries';
     newCountry.disabled=countries>=249;
-    demo.layout(total,arrivals,countries);
+    demo.layout(total,arrivals);
   }
-  show(64,0,14);
+  show(64,0);
   window.scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'});
   document.getElementById('drop-one').onclick=()=>show(demo.count+1,1);
-  newCountry.onclick=()=>show(demo.count+1,1,demo.countries+1);
+  newCountry.onclick=()=>{ countries++; show(demo.count+1,1); };
   again.onclick=()=>show(demo.count,8);
   const updateMotion=()=>again.hidden=reduced.matches;
   updateMotion();

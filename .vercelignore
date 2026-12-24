@@ -1,0 +1,7 @@
+build/
+supabase/
+preview.py
+export.py
+previews/stars-demo.js
+**/__pycache__/
+.env*

@@ -45,6 +45,8 @@ function visitorPile(width, height, count) {
 function createVisitorSky(canvas) {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const note = document.getElementById('star-note');
+  const fallback = note.textContent;
+  let countryCount = 0;
   const ink = canvas.getContext('2d');
   const sky = document.createElement('div');
   sky.className = 'star-fall';
@@ -126,7 +128,17 @@ function createVisitorSky(canvas) {
     }).catch(() => { if (run === sequence) settle(); });
   }
 
-  function layout(count, arrivals) {
+  function layout(count, arrivals, countries = countryCount) {
+    if (countries !== countryCount) {
+      countryCount = countries;
+      if (countries) {
+        const label = document.createElement('strong');
+        label.textContent = countries === 1 ? '1 country' : countries+' countries';
+        note.replaceChildren(label, countries === 1 ? ' has left a star.' : ' have left a star.');
+      } else {
+        note.textContent = fallback;
+      }
+    }
     canvas.hidden = note.hidden = !count;
     if (!count || !canvas.clientWidth || !canvas.clientHeight) return;
     width = canvas.clientWidth;
@@ -156,7 +168,8 @@ function createVisitorSky(canvas) {
     {attributes:true,attributeFilter:['data-theme']});
   motion.addEventListener('change',settle);
   document.addEventListener('visibilitychange',() => { if (document.hidden) settle(); });
-  return {layout, get count() { return stars.length; }, get visible() { return visible; }};
+  return {layout, get count() { return stars.length; }, get countries() { return countryCount; },
+          get visible() { return visible; }};
 }
 
 // A read-write transaction serializes two tabs arriving for the first time.
@@ -171,11 +184,11 @@ function visitorReceipt(confirmed = false) {
       const db = open.result;
       const tx = db.transaction('state','readwrite');
       const state = tx.objectStore('state');
-      const read = state.get('visit');
+      const read = state.get('supabase-visit');
       let value;
       read.onsuccess = () => {
         value = confirmed || read.result || crypto.randomUUID();
-        if (value !== read.result) state.put(value,'visit');
+        if (value !== read.result) state.put(value,'supabase-visit');
       };
       tx.oncomplete = () => { db.close(); resolve(value); };
       tx.onabort = () => { db.close(); reject(tx.error); };
@@ -184,9 +197,9 @@ function visitorReceipt(confirmed = false) {
 }
 
 async function startVisitorStars(canvas) {
-  // Only preview.py opts in. Static exports and the live site never register.
+  // Standalone exports and the sample pile have no API and never register.
   const api = canvas.dataset.api;
-  if (!api || location.hostname !== '127.0.0.1') return;
+  if (!api || !['http:','https:'].includes(location.protocol)) return;
   const sky = createVisitorSky(canvas);
   let loading = false;
   async function sync() {
@@ -199,10 +212,13 @@ async function startVisitorStars(canvas) {
         method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({receipt})
       });
       if (!response.ok) return;
-      const {count} = await response.json();
-      if (!Number.isSafeInteger(count) || count<1) return;
+      const {count,countries} = await response.json();
+      if (!Number.isSafeInteger(count) || count<1 || !Number.isInteger(countries) ||
+          countries<0 || countries>Math.min(count,249)) return;
       if (receipt !== true) await visitorReceipt(true).catch(() => {});
-      if (count > sky.count) sky.layout(count,Math.min(6,count-sky.count));
+      if (count > sky.count || (count === sky.count && countries > sky.countries)) {
+        sky.layout(count,Math.min(6,count-sky.count),countries);
+      }
     } catch {
       // A failed write leaves the same receipt in place for the next attempt.
     } finally {

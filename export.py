@@ -10,12 +10,13 @@ def read(name):
 
 
 def star_demo(page):
+    page = page.replace(' data-api="/api/stars"', '')
     script = read("previews/stars-demo.js")
     return page.replace("</body>", f"<script>\n{script}</script>\n</body>")
 
 
 def export():
-    page = read("index.html")
+    page = read("index.html").replace(' data-api="/api/stars"', '')
     icon = b64encode((ROOT / "favicon.svg").read_bytes()).decode("ascii")
     page = page.replace('href="favicon.svg"', f'href="data:image/svg+xml;base64,{icon}"')
     font = b64encode((ROOT / "Philosopher-Bold.ttf").read_bytes()).decode("ascii")

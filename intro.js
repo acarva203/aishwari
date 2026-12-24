@@ -68,14 +68,27 @@ function drawSign(pose, pitch, location, floor, seconds) {
   if (sign.inert !== (seconds < RAISED)) sign.inert = seconds < RAISED;
   if (!showing) return;
 
-  // The renderer and the sign share one camera. The projected hands determine
-  // the midpoint and angle of the board's lower edge, including the rebound.
+  // Both grips use the figure's camera. During the freeze only the hand
+  // under the center of the sign drives its position.
   const {unit,signWidth,signHeight} = layout;
-  const [right,left] = pose.arms.map(([,palm]) => actor.project(palm,location,floor,unit));
-  const roll = Math.atan2(right[1]-left[1],right[0]-left[0]);
-  const x = (right[0]+left[0]-signWidth)/2;
-  const y = (right[1]+left[1])/2 - signHeight + .012*unit;
-  const rotation = pitch ? ' rotateX('+pitch+'deg)' : '';
+  const [right,left] = pose.arms.map(([,palm]) => palm);
+  const {center,roll,yaw} = pose.board || {
+    center: between(right,left,.5),
+    roll: Math.atan2((left[1]-right[1])*.994,right[0]-left[0]),
+    yaw: 0
+  };
+  const [cx,cy] = actor.project(center,location,floor,unit);
+  const x = cx-signWidth/2, y = cy-signHeight+.012*unit;
+  const turning = yaw !== 0 && yaw !== 360;
+  sign.classList.toggle('reverse',yaw > 90 && yaw < 270);
+  // Snap the reading pose to whole pixels to keep small lettering sharp.
+  if (!roll && !pitch && !turning && !pose.board) {
+    sign.style.transform = 'translate('+Math.round(x)+'px,'+Math.round(y)+'px)';
+    return;
+  }
+  const rotation = turning
+    ? ' perspective('+signWidth*3.2+'px) rotateX('+(-3*Math.sin(yaw*Math.PI/360))+'deg) rotateY('+yaw+'deg)'
+    : ' rotateX('+pitch+'deg)';
   sign.style.transform = 'translate('+x+'px,'+y+'px) rotate('+roll+'rad)'+rotation;
 }
 

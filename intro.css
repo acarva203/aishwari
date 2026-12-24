@@ -91,13 +91,13 @@ body, h1, p { margin: 0; }
 }
 #message span { display: block; white-space: nowrap; }
 
-/* The bottom edge is pinned to the two hands. The lettering stays real text. */
+/* The hands grip the lower edge. Keep the lettering real, selectable type. */
 #internship-sign {
   display: grid;
   flex: none;
-  gap: .32em;
-  width: clamp(11.5rem,24vw,21rem);
-  padding: .77em .66em .83em;
+  gap: .29em;
+  width: clamp(13rem,26.5vw,23rem);
+  padding: .69em .6em .73em;
   color: var(--ink);
   background: linear-gradient(165deg, #fff, #f2f5ff);
   border: clamp(1.5px,.14vw,2.5px) solid var(--accent);
@@ -105,7 +105,7 @@ body, h1, p { margin: 0; }
   box-shadow: 0 .14em .12em #24347424, 0 .34em .8em #1f295b12;
   text-align: center;
   text-decoration: none;
-  font-size: clamp(.86rem,1.24vw,1.2rem);
+  font-size: clamp(1rem,1.38vw,1.34rem);
   line-height: 1.23;
   font-weight: 500;
   letter-spacing: -.01em;
@@ -133,11 +133,25 @@ body, h1, p { margin: 0; }
   visibility: hidden;
 }
 .stage.ready #internship-sign.raised { visibility: visible; }
+/* Turn the initials toward the viewer on the reverse of the spinning board. */
+#internship-sign.reverse::after {
+  content: "AS";
+  position: absolute;
+  inset: -1px;
+  display: grid;
+  place-items: center;
+  border-radius: .13em;
+  background: var(--accent);
+  color: var(--page-light);
+  font: 700 3.7em/1 var(--face);
+  letter-spacing: -.04em;
+  transform: scaleX(-1);
+}
 @media (max-width: 40rem) {
   #internship-sign {
-    width: clamp(7.9rem,37vw,11.5rem);
-    font-size: clamp(.75rem,3.05vw,.86rem);
-    padding: .62em .46em .74em;
+    width: clamp(8.625rem,42vw,13rem);
+    font-size: clamp(.875rem,3.85vw,1rem);
+    padding: .55em .3em .64em;
   }
-  #internship-sign strong { font-size: 1.44em; }
+  #internship-sign strong { font-size: 1.43em; }
 }

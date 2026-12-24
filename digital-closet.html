@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+    let chosenTheme;
+    try { chosenTheme = localStorage.getItem('aishwari-theme'); } catch {}
+    document.documentElement.dataset.theme = chosenTheme || (systemTheme.matches ? 'dark' : 'light');
+  </script>
+  <title>From outfit photos to a digital closet · Aishwari Sirur</title>
+  <meta name="description" content="How I prepared 2,500 photos for a clothing segmentation model and what I learned when one category had just six training examples.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="stylesheet" href="intro.css">
+  <link rel="stylesheet" href="portfolio.css">
+  <link rel="stylesheet" href="studies.css">
+</head>
+<body id="top">
+  <a href="#case" class="skip">Skip to case study</a>
+  <header class="wrap masthead">
+    <div class="brand"><a href="index.html">Aishwari Sirur</a></div>
+    <nav aria-label="Case study">
+      <a href="index.html#case-studies">Case studies</a>
+      <a href="#dataset">Dataset</a>
+      <a href="#results">Results</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <button id="theme" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M21 14A9.5 9.5 0 0 1 10 3a9.25 9.25 0 1 0 11 11Z"/>
+      </svg>
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.1"/>
+        <path d="M12 2v2.3M12 19.7V22M2 12h2.3M19.7 12H22M4.9 4.9l1.6 1.6m11 11 1.6 1.6m0-14.2-1.6 1.6m-11 11-1.6 1.6"/>
+      </svg>
+    </button>
+  </header>
+  <main id="case" class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div class="intro">
+        <h1 id="title">From outfit photos<br>to a digital closet</h1>
+        <p>Could you build a digital closet from photos you already have? Our prototype picks out individual garments in an outfit. I prepared 2,500 photos and checked that the labels stayed aligned as we transformed them.</p>
+      </div>
+      <div class="byline with-figure">
+        <dl>
+          <div><dt>My role</dt><dd>Data preprocessing and augmentation</dd></div>
+          <div><dt>Team</dt><dd>3 UC Davis students · Fall 2026</dd></div>
+          <div><dt>Tools</dt><dd>Python, YOLO26n-seg, Streamlit</dd></div>
+        </dl>
+        <button id="hanger" type="button" aria-label="Play the stick figure’s hanger trick" title="Give it a twirl" hidden>
+          <canvas id="figure" width="360" height="310" aria-hidden="true"></canvas>
+        </button>
+      </div>
+      <figure class="hero-art">
+        <div class="scene-frame" id="compare" style="--pos:48%">
+          <img src="digital-closet.svg" alt="A sweater and skirt with each garment outlined separately." width="640" height="350">
+          <svg class="overlay" viewBox="0 0 640 350" aria-hidden="true">
+            <path fill="#664de1" stroke="#efeaff" d="M174 92L184 91Q185 96 188 101L205 92 222 101Q225 96 226 91L236 92 270 109Q278 113 282 121L310 174 274 200 257 181 262 282Q205 294 148 282L153 181 136 200 100 174 128 121Q132 113 140 109Z"/>
+            <path fill="#04957c" stroke="#afffe7" d="M364 125H499Q506 188 548 264Q433 310 315 264Q357 188 364 125Z"/>
+            <rect x="159" y="194" width="92" height="48" rx="11" fill="#efeaff"/>
+            <rect x="380" y="194" width="103" height="48" rx="11" fill="#baffe9"/>
+            <text x="205" y="227">Top</text><text x="431" y="227">Skirt</text>
+          </svg>
+          <span class="seam" aria-hidden="true" hidden><i><svg class="icon" viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></i></span>
+          <input type="range" min="0" max="100" value="48" id="divider" aria-label="Position of the divider between the outfit and illustrated masks" aria-describedby="mask-caption" hidden>
+        </div>
+        <figcaption id="mask-caption"><span class="drag-hint" hidden>Drag to reveal each garment’s mask. </span>This illustration shows how segmentation works. The scores below come from our model.</figcaption>
+      </figure>
+    </section>
+
+    <section class="reflection" id="dataset" aria-labelledby="dataset-title">
+      <h2 id="dataset-title">A test set we couldn’t score</h2>
+      <div class="copy">
+        <p>A mask marks the pixels that belong to a garment. To score our model, we needed a reference mask for each prediction. The <strong>62,629 test photos</strong> in DeepFashion2 came without those masks.</p>
+        <p>I rebuilt our evaluation plan around <strong>500 labeled validation photos</strong> and kept those photos fixed across experiments. I checked for duplicates between splits and ran the pipeline twice to verify it produced identical files.</p>
+        <p>That made the runs comparable. It also left us using the same photos to select and evaluate our model, so our scores may be optimistic.</p>
+      </div>
+    </section>
+
+    <section class="split" aria-labelledby="training-title">
+      <div class="copy">
+        <h2 id="training-title">Choosing 2,000 training photos</h2>
+        <p>DeepFashion2 had nearly 192,000 training photos. I wanted a smaller sample that kept the original mix of all 13 garment categories.</p>
+        <p>Adding a photo of a skirt might also add a top. I built a sampler that swapped whole photos whenever a swap brought the category counts closer to their targets.</p>
+        <p>Across 3,252 training garments, the biggest difference in any category’s share was about <strong>0.013 percentage points</strong>. That also meant rare garments stayed rare.</p>
+      </div>
+      <figure class="panel distribution" aria-labelledby="chart-title">
+        <h3 id="chart-title">The mix of garments</h3>
+        <p class="guide">Select a category to see the garment counts.</p>
+        <div class="axis" aria-hidden="true"><span>Share of garments</span><span>Full set</span><span>Subset</span></div>
+        <div role="group" aria-label="Select a clothing category for garment counts" id="categories">
+          <button class="row" type="button" data-id="0" data-name="Short-sleeve top" data-counts="71,645|746|195" aria-label="Short-sleeve top. Full training set 22.95%, 71,645 garments. Subset 22.94%, 746 garments. Validation 195 garments." aria-pressed="false">
+            <span>Short-sleeve top</span><i class="bars" aria-hidden="true"><i style="width:91.7978%"></i><i style="width:91.7589%"></i></i>
+            <span>22.95%</span><span>22.94%</span>
+          </button>
+          <button class="row" type="button" data-id="7" data-name="Trousers" data-counts="55,387|577|149" aria-label="Trousers. Full training set 17.74%, 55,387 garments. Subset 17.74%, 577 garments. Validation 149 garments." aria-pressed="false">
+            <span>Trousers</span><i class="bars" aria-hidden="true"><i style="width:70.9667%"></i><i style="width:70.9717%"></i></i>
+            <span>17.74%</span><span>17.74%</span>
+          </button>
+          <button class="row" type="button" data-id="6" data-name="Shorts" data-counts="36,616|381|65" aria-label="Shorts. Full training set 11.73%, 36,616 garments. Subset 11.72%, 381 garments. Validation 65 garments." aria-pressed="false">
+            <span>Shorts</span><i class="bars" aria-hidden="true"><i style="width:46.9156%"></i><i style="width:46.8635%"></i></i>
+            <span>11.73%</span><span>11.72%</span>
+          </button>
+          <button class="row" type="button" data-id="1" data-name="Long-sleeve top" data-counts="36,064|376|93" aria-label="Long-sleeve top. Full training set 11.55%, 36,064 garments. Subset 11.56%, 376 garments. Validation 93 garments." aria-pressed="false">
+            <span>Long-sleeve top</span><i class="bars" aria-hidden="true"><i style="width:46.2084%"></i><i style="width:46.2485%"></i></i>
+            <span>11.55%</span><span>11.56%</span>
+          </button>
+          <button class="row" type="button" data-id="8" data-name="Skirt" data-counts="30,835|321|101" aria-label="Skirt. Full training set 9.88%, 30,835 garments. Subset 9.87%, 321 garments. Validation 101 garments." aria-pressed="false">
+            <span>Skirt</span><i class="bars" aria-hidden="true"><i style="width:39.5085%"></i><i style="width:39.4834%"></i></i>
+            <span>9.88%</span><span>9.87%</span>
+          </button>
+          <button class="row" type="button" data-id="11" data-name="Vest dress" data-counts="17,949|187|52" aria-label="Vest dress. Full training set 5.75%, 17,949 garments. Subset 5.75%, 187 garments. Validation 52 garments." aria-pressed="false">
+            <span>Vest dress</span><i class="bars" aria-hidden="true"><i style="width:22.9978%"></i><i style="width:23.0012%"></i></i>
+            <span>5.75%</span><span>5.75%</span>
+          </button>
+          <button class="row" type="button" data-id="9" data-name="Short-sleeve dress" data-counts="17,211|179|49" aria-label="Short-sleeve dress. Full training set 5.51%, 17,211 garments. Subset 5.50%, 179 garments. Validation 49 garments." aria-pressed="false">
+            <span>Short-sleeve dress</span><i class="bars" aria-hidden="true"><i style="width:22.0522%"></i><i style="width:22.0172%"></i></i>
+            <span>5.51%</span><span>5.50%</span>
+          </button>
+          <button class="row" type="button" data-id="4" data-name="Vest" data-counts="16,095|168|33" aria-label="Vest. Full training set 5.16%, 16,095 garments. Subset 5.17%, 168 garments. Validation 33 garments." aria-pressed="false">
+            <span>Vest</span><i class="bars" aria-hidden="true"><i style="width:20.6223%"></i><i style="width:20.6642%"></i></i>
+            <span>5.16%</span><span>5.17%</span>
+          </button>
+          <button class="row" type="button" data-id="3" data-name="Long-sleeve outerwear" data-counts="13,457|140|31" aria-label="Long-sleeve outerwear. Full training set 4.31%, 13,457 garments. Subset 4.31%, 140 garments. Validation 31 garments." aria-pressed="false">
+            <span>Long-sleeve outerwear</span><i class="bars" aria-hidden="true"><i style="width:17.2423%"></i><i style="width:17.2202%"></i></i>
+            <span>4.31%</span><span>4.31%</span>
+          </button>
+          <button class="row" type="button" data-id="10" data-name="Long-sleeve dress" data-counts="7,907|82|23" aria-label="Long-sleeve dress. Full training set 2.53%, 7,907 garments. Subset 2.52%, 82 garments. Validation 23 garments." aria-pressed="false">
+            <span>Long-sleeve dress</span><i class="bars" aria-hidden="true"><i style="width:10.1311%"></i><i style="width:10.0861%"></i></i>
+            <span>2.53%</span><span>2.52%</span>
+          </button>
+          <button class="row" type="button" data-id="12" data-name="Sling dress" data-counts="6,492|68|18" aria-label="Sling dress. Full training set 2.08%, 6,492 garments. Subset 2.09%, 68 garments. Validation 18 garments." aria-pressed="false">
+            <span>Sling dress</span><i class="bars" aria-hidden="true"><i style="width:8.3181%"></i><i style="width:8.3641%"></i></i>
+            <span>2.08%</span><span>2.09%</span>
+          </button>
+          <button class="row" type="button" data-id="5" data-name="Sling" data-counts="1,985|21|5" aria-label="Sling. Full training set 0.64%, 1,985 garments. Subset 0.65%, 21 garments. Validation 5 garments." aria-pressed="false">
+            <span>Sling</span><i class="bars" aria-hidden="true"><i style="width:2.5434%"></i><i style="width:2.5830%"></i></i>
+            <span>0.64%</span><span>0.65%</span>
+          </button>
+          <button class="row" type="button" data-id="2" data-name="Short-sleeve outerwear" data-counts="543|6|2" aria-label="Short-sleeve outerwear. Full training set 0.17%, 543 garments. Subset 0.18%, 6 garments. Validation 2 garments." aria-pressed="true">
+            <span>Short-sleeve outerwear</span><i class="bars" aria-hidden="true"><i style="width:0.6957%"></i><i style="width:0.7380%"></i></i>
+            <span>0.17%</span><span>0.18%</span>
+          </button>
+        </div>
+        <figcaption>
+          <div id="category" aria-live="polite" aria-atomic="true"><strong>Short-sleeve outerwear</strong><span>543 in the full set · 6 in training · 2 in validation</span></div>
+          <small class="figure-source">Counts from <a href="https://github.com/switchablenorms/DeepFashion2">DeepFashion2</a> annotations.</small>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="split testing" aria-labelledby="flip-title">
+      <div class="copy">
+        <h2 id="flip-title">Did the masks flip too?</h2>
+        <p>Flipping a photo gives the model another example to learn from. If the outline stays put, it teaches the model to label the wrong pixels.</p>
+        <p>After converting the outlines to YOLO labels, I checked a training batch of <strong>20 garments</strong>. Every mask matched the expected position pixel for pixel.</p>
+        <details>
+          <summary>How I checked the conversion <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7v14"/></svg></summary>
+          <p>On a 30-photo pilot, I compared the saved labels with the original garment outlines. Across 43 garments, the lowest intersection over union was 0.9989, where 1 means perfect overlap. This measures how well the conversion preserved the labels.</p>
+        </details>
+      </div>
+      <figure class="flip" data-view="both">
+        <div class="choice" role="group" aria-label="Compare an example of horizontal flipping" hidden>
+          <button data-view="initial" type="button" aria-pressed="false">Original</button>
+          <button data-view="image" type="button" aria-pressed="false">Flip image</button>
+          <button data-view="both" type="button" aria-pressed="true">Flip both</button>
+        </div>
+        <svg viewBox="0 0 380 215" role="img" aria-label="Diagram of a shirt with one raised sleeve and its dashed segmentation outline">
+          <defs>
+            <path id="shirt" d="M162 38Q180 66 199 38L242 48Q258 51 269 34L283 12 319 29 302 70Q290 91 247 98L250 191Q190 206 127 191L132 101 91 153 58 119 113 57Z"/>
+          </defs>
+          <g class="fabric">
+            <use href="#shirt" fill="#8276ca"/>
+            <path d="M115 66l18 33-6 74M244 56l2 42 4 75" fill="none" stroke="#6761ad" stroke-width="3"/>
+            <path d="M158 42q24 36 48 0m-136 68 29 31m30 39q62 14 120 0m26-154 36 16" fill="none" stroke="#d7d9ff" stroke-width="5"/>
+            <path d="M205 87h27v23l-13 7-14-7z" fill="#554791"/>
+          </g>
+          <use class="outline" href="#shirt" fill="#47cdb9" fill-opacity=".21" stroke="currentColor" stroke-width="3" stroke-dasharray="6 4" stroke-linejoin="round"/>
+        </svg>
+        <figcaption aria-live="polite">
+          <span data-for="initial" hidden>Illustration of a shirt and its mask. Follow the raised sleeve.</span>
+          <span data-for="image" hidden>Illustrated error. The sleeve moved, but the outline stayed on the wrong side.</span>
+          <span data-for="both">Illustration of a correct flip. The dashed outline follows the raised sleeve.</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="results" class="split" aria-labelledby="result-title">
+      <div class="copy">
+        <h2 id="result-title">Where layers got tricky</h2>
+        <p>Our base model labeled the whole person. After fine-tuning, it picked out a top and trousers separately. Our best run scored <strong>0.539 mask mAP50</strong> on the 500 validation photos.</p>
+        <p>Layers were harder. When someone wore a blazer over a dress, the model also labeled part of the dress as a skirt. That would add an item to their closet that they don’t own.</p>
+        <details>
+          <summary>What the score measures <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7v14"/></svg></summary>
+          <p>Mask mAP50 summarizes precision and recall across garment categories. A prediction needs the correct category and at least 50% intersection over union with the reference mask to count as a match.</p>
+          <p>Our team trained one model at each resolution for 30 epochs, then evaluated both at each input size. We ran each training configuration once.</p>
+        </details>
+      </div>
+      <figure class="panel performance" aria-labelledby="scores-title">
+        <h3 id="scores-title">Does a larger image help?</h3>
+        <p class="guide">Mask mAP50 on the same 500 validation photos</p>
+        <table aria-labelledby="scores-title">
+          <thead><tr><th scope="col">Training size</th><th scope="col">320 px input</th><th scope="col">640 px input</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">320 px</th><td>0.464</td><td>0.421</td></tr>
+            <tr><th scope="row">640 px</th><td>0.479</td><td><strong>0.539</strong></td></tr>
+          </tbody>
+        </table>
+        <figcaption>Using larger images at prediction time helped only the model trained at 640 pixels.</figcaption>
+      </figure>
+    </section>
+
+    <section class="reflection" aria-labelledby="next-title">
+      <h2 id="next-title">What I’d change</h2>
+      <div class="copy">
+        <p>My sample had <strong>746 short-sleeve tops</strong> and just <strong>6 pieces of short-sleeve outerwear</strong>. The scores for those categories were 0.884 and 0.026. With only two pieces of short-sleeve outerwear in validation, a single mistake mattered a lot.</p>
+        <p>Next time, I’d add more distinct photos of rare garments and test whether oversampling them during training helps. I’d also reserve a separate labeled test set.</p>
+        <p>For someone using the closet, I’d measure how many items they could save from a photo without fixing a label or redrawing an outline.</p>
+        <details class="credit">
+          <summary>Team and dataset credits <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7v14"/></svg></summary>
+          <p><strong>Clothing Detection and Instance Segmentation Using DeepFashion2</strong><br>UC Davis, ECS 174 · Fall 2026</p>
+          <p>I designed and tested the preprocessing pipeline, using ChatGPT to help implement it. Elena Shu Xian Foong trained the model and compared resolutions. Bhavya Paleru built the Streamlit demo, evaluation script and comparison figures.</p>
+          <p><a href="https://github.com/switchablenorms/DeepFashion2#citation">DeepFashion2 dataset</a> by Yuying Ge, Ruimao Zhang, Lingyun Wu, Xiaogang Wang, Xiaoou Tang and Ping Luo. <cite><a href="https://arxiv.org/abs/1901.07973">DeepFashion2: A Versatile Benchmark for Detection, Pose Estimation, Segmentation and Re-Identification of Clothing Images</a></cite>, 2019.</p>
+          <p>The wardrobe and flip diagrams are original illustrations. The counts and model scores come from our coursework.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="back" href="index.html#case-studies"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> Case studies</a>
+    <a class="back" href="downtown-davis.html">Reviving Downtown Davis <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+  </footer>
+  <script src="figure.js"></script>
+  <script src="pose.js"></script>
+  <script src="studies.js"></script>
+</body>
+</html>

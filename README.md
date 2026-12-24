@@ -10,6 +10,7 @@ Open [index.html](index.html) locally in a browser. The site uses HTML, CSS and 
 
 - The [intro animation](previews/intro.mp4) replays every three minutes when visible. You can pause it or replay it manually. Select the sign to go to Contact. With reduced motion enabled, the character starts with the sign raised.
 - Expand an Experience entry to see the details. Hover over a figure, tap it or focus it and press Enter to play its gesture.
+- Explore the city’s role in [Reviving Downtown Davis](downtown-davis.html) or inspect the training data in [Digital Closet](digital-closet.html). The case studies share `studies.css` and `studies.js`. The clothing diagrams are illustrations, and the reported results come from the class project.
 - The site follows the system theme until you choose one. Reduced motion keeps the illustrations still.
 - The GitHub section checks for recent public repositories every three minutes while the tab is visible. It keeps saved links available offline.
 
@@ -36,6 +37,10 @@ See [the counter setup](supabase/README.md) for database tests, deduplication an
 
 Edit the portfolio content in `index.html` and the layout and theme colors in `portfolio.css`. The Canvas renderer lives in `figure.js`. The character poses and intro timeline live in `pose.js` and `intro.js`. The miniatures, theme switch, GitHub feed and contact form live in `portfolio.js`.
 
-Run `python3 export.py` to produce `build/Aishwari-portfolio.html` and `build/Aishwari-stars-preview.html` with the styles, scripts, typeface and waving favicon embedded. The live GitHub feed and Web3Forms contact form need an internet connection. If you adapt the site, change the GitHub account, links and Web3Forms form ID to your own before accepting submissions.
+Run `python3 export.py` to produce `build/Aishwari-portfolio.html`, `build/Aishwari-stars-preview.html` and the two case study pages with their assets embedded. Keep `downtown-davis.html` and `digital-closet.html` beside the exported homepage so the links work offline. The live GitHub feed and Web3Forms contact form need an internet connection. If you adapt the site, change the GitHub account, links and Web3Forms form ID to your own before accepting submissions.
+
+Education uses the [UC Davis wordmark](https://communicationsguide.ucdavis.edu/brand-guide/logos/uc-davis-wordmark) from the [campus homepage](https://www.ucdavis.edu/). The inline vector appears in blue on light backgrounds and gold on dark backgrounds.
+
+The Experience section uses the [Stanford Block S with tree](https://identity.stanford.edu/visual-identity/stanford-logos/block-s/), the [OpenAI Blossom](https://openai.com/brand/) and the [PAIRR project newsletter logo](https://pairrfeedback.substack.com/p/new-pairr-packet-free-resources-for). The files in `logos/` are served locally and embedded in the offline export.
 
 Philosopher Bold is included under the [SIL Open Font License](OFL.txt).

@@ -15,13 +15,20 @@ Open [index.html](index.html) locally in a browser. The site uses HTML, CSS and 
 
 ## Preview the visitor stars
 
-Run `python3 preview.py` with Python 3.9 or newer and open the [local portfolio](http://127.0.0.1:4173/). The most recent stars tumble through the margins and land when the footer comes into view. With reduced motion, the pile appears immediately.
+Open the exported `build/Aishwari-stars-preview.html` to try **Add visitor** and **New country**. The demo starts with 64 sample visitors from 14 countries and never writes to the database.
 
-The [sample pile](http://127.0.0.1:4173/stars-demo) starts with 64 simulated visitors. Add a visitor, replay the fall or switch themes. This demo never touches the counter.
+For a persistent local counter, use Python 3.9+ and the Supabase CLI. This project was tested with CLI 3.8.0 on Apple silicon. From this directory run the following commands.
 
-The local preview counts a browser profile once per origin. A first visit creates a random receipt in an IndexedDB transaction shared by tabs. SQLite accepts each receipt digest once, even after a retry. The browser replaces the receipt with a yes/no marker after confirmation. Subsequent loads fetch only the total. Browsers that block storage can see the pile without adding a star. Clearing site data, switching browsers or using another device can count again.
+```sh
+supabase start --runtime native --exclude auth,realtime,storage,functions,studio,mail,analytics,pooler --eager
+python3 preview.py
+```
 
-The server listens on loopback and keeps its database in the ignored `build/visitors.sqlite3` file. Only the local preview enables registration. The static site and exported HTML files do not create visitor records.
+Open the [local portfolio](http://127.0.0.1:4173/) or the [sample pile](http://127.0.0.1:4173/stars-demo). The local server only uses the loopback Supabase instance. It loads local credentials from the CLI at startup. If the executable isn't on your path, set `SUPABASE_CLI` to its location. For machines without the [native runtime](https://supabase.com/docs/guides/local-development/docker-and-native-runtimes), use `--runtime docker` with Docker running. Stop the web server with Control-C and run `supabase stop` to stop the local database.
+
+A local visit has no inferred country. To simulate one, start the preview with `python3 preview.py --country US`. Use a fresh browser profile to simulate a new visitor. The footer shows a country count once a known country has left a star. The most recent stars tumble through the margins and land by the footer. Reduced motion shows the settled pile immediately.
+
+See [the counter setup](supabase/README.md) for database tests, deduplication and future hosting settings.
 
 ## Edit and export
 

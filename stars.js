@@ -44,9 +44,6 @@ function visitorPile(width, height, count) {
 
 function createVisitorSky(canvas) {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const note = document.getElementById('star-note');
-  const fallback = note.textContent;
-  let countryCount = 0;
   const ink = canvas.getContext('2d');
   const sky = document.createElement('div');
   sky.className = 'star-fall';
@@ -128,18 +125,8 @@ function createVisitorSky(canvas) {
     }).catch(() => { if (run === sequence) settle(); });
   }
 
-  function layout(count, arrivals, countries = countryCount) {
-    if (countries !== countryCount) {
-      countryCount = countries;
-      if (countries) {
-        const label = document.createElement('strong');
-        label.textContent = countries === 1 ? '1 country' : countries+' countries';
-        note.replaceChildren(label, countries === 1 ? ' has left a star.' : ' have left a star.');
-      } else {
-        note.textContent = fallback;
-      }
-    }
-    canvas.hidden = note.hidden = !count;
+  function layout(count, arrivals) {
+    canvas.hidden = !count;
     if (!count || !canvas.clientWidth || !canvas.clientHeight) return;
     width = canvas.clientWidth;
     height = canvas.clientHeight;
@@ -168,8 +155,7 @@ function createVisitorSky(canvas) {
     {attributes:true,attributeFilter:['data-theme']});
   motion.addEventListener('change',settle);
   document.addEventListener('visibilitychange',() => { if (document.hidden) settle(); });
-  return {layout, get count() { return stars.length; }, get countries() { return countryCount; },
-          get visible() { return visible; }};
+  return {layout, get count() { return stars.length; }, get visible() { return visible; }};
 }
 
 // A read-write transaction serializes two tabs arriving for the first time.
@@ -216,8 +202,8 @@ async function startVisitorStars(canvas) {
       if (!Number.isSafeInteger(count) || count<1 || !Number.isInteger(countries) ||
           countries<0 || countries>Math.min(count,249)) return;
       if (receipt !== true) await visitorReceipt(true).catch(() => {});
-      if (count > sky.count || (count === sky.count && countries > sky.countries)) {
-        sky.layout(count,Math.min(6,count-sky.count),countries);
+      if (count > sky.count) {
+        sky.layout(count,Math.min(6,count-sky.count));
       }
     } catch {
       // A failed write leaves the same receipt in place for the next attempt.

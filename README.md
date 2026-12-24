@@ -28,7 +28,7 @@ python3 preview.py
 
 Open the [local portfolio](http://127.0.0.1:4173/) or the [sample pile](http://127.0.0.1:4173/stars-demo). The local server only uses the loopback Supabase instance. It loads local credentials from the CLI at startup. If the executable isn't on your path, set `SUPABASE_CLI` to its location. For machines without the [native runtime](https://supabase.com/docs/guides/local-development/docker-and-native-runtimes), use `--runtime docker` with Docker running. Stop the web server with Control-C and run `supabase stop` to stop the local database.
 
-A local visit has no inferred country. To simulate one, start the preview with `python3 preview.py --country US`. Use a fresh browser profile to simulate a new visitor. The footer shows a country count once a known country has left a star. The most recent stars tumble through the margins and land by the footer. Reduced motion shows the settled pile immediately.
+A local visit has no inferred country. To simulate one, start the preview with `python3 preview.py --country US`. Use a fresh browser profile to simulate a new visitor. The country total is available from `/api/stars`. The most recent stars tumble through the margins and land by the footer. Reduced motion shows the settled pile immediately.
 
 See [the counter setup](supabase/README.md) for database tests, deduplication and production settings.
 

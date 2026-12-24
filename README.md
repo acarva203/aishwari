@@ -1,6 +1,6 @@
 # Aishwari Sirur
 
-My portfolio brings together my work in product management, AI engineering and research. A small character pushes my name off the screen, waves and lifts a sign about my Summer 2027 internship search. The character also appears as a reader, a programmer, a workshop leader and a presenter.
+My portfolio brings together my work in product management, AI engineering and research. A small character pushes my name off the screen, waves and lifts a sign about my Summer 2027 internship search. He spins the sign during a one-handed freeze, then holds it steady. The character also appears as a reader, a programmer, a workshop leader and a presenter.
 
 ![Four stick figures turning a page, typing, leading a workshop and presenting a chart](previews/figures.gif)
 

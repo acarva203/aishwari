@@ -138,6 +138,10 @@ function createFigure(canvas) {
     rod(hip,shoulder,.033);
     rod(shoulder,head,.027);
     for (const [elbow,palm] of arms) {
+      if (palm[1] < .22) {
+        const [x,y] = project([palm[0],0,palm[2]]);
+        shadow(x,y,.16*unit,.03*unit,.36*(1-palm[1]/.22));
+      }
       rod(shoulder,elbow,.024);
       rod(elbow,palm,.023);
       rod(palm,palm,.032);

@@ -114,7 +114,9 @@ const START = .97;
 const REACH = 3.92;
 const GRIP = 4.27;
 const RAISED = 4.91;
-const END = 5.24;
+const PRESENTED = 5.24;
+const DANCE = 6;
+const END = 8.6;
 
 function liftSign(t) {
   const reach = ease(t,REACH,GRIP);
@@ -131,7 +133,7 @@ function liftSign(t) {
     knee[2] += .13*dip;
   });
   const swing = Math.sin(Math.PI*lift);
-  const tilt = .066*lift - .095*swing + .047*bounce - .022*(ease(t,4.94,5.08)-ease(t,5.08,END));
+  const tilt = -.095*swing + .105*bounce - .026*(ease(t,4.94,5.08)-ease(t,5.08,PRESENTED));
   const hands = [1,-1].map(side => {
     const grip = side * .316;
     const palm = [shoulder[0]+grip,.235+1.34*lift+.043*bounce+grip*tilt,
@@ -149,6 +151,69 @@ function liftSign(t) {
   return bend;
 }
 
+// Swing the foot through depth without changing the lengths of the two bones.
+function kick(hip, elevation, azimuth, bend) {
+  function extend(from, angle, length) {
+    const reach = length*Math.cos(angle);
+    return [from[0]+reach*Math.cos(azimuth), from[1]+length*Math.sin(angle),
+            from[2]+reach*Math.sin(azimuth)];
+  }
+  const knee = extend(hip,elevation+bend,.271);
+  const ankle = extend(knee,elevation-bend,.271);
+  return [knee,ankle,extend(ankle,elevation-bend-.19,.072)];
+}
+
+function breakdance(t) {
+  // Transfer the board to one palm, dip, then press up into a one-arm freeze.
+  const transfer = ease(t,DANCE,6.31)-ease(t,8.19,END);
+  const reach = ease(t,6.13,6.54)-ease(t,7.94,8.35);
+  const drop = ease(t,6.14,6.55)-ease(t,7.91,8.36);
+  const lean = ease(t,6.20,6.69)-ease(t,7.74,8.27);
+  const press = ease(t,6.54,6.96)-ease(t,7.55,7.94);
+  const swap = ease(t,7.02,7.39);
+  const rebound = ease(t,8.18,8.35)-ease(t,8.35,END);
+  const shoulder = [-.034-.146*lean, .94-.48*drop+.31*press+.028*rebound,0];
+  const axis = .077 + 1.22*lean + .53*press;
+  const hip = [shoulder[0]+.441*Math.sin(axis),shoulder[1]-.441*Math.cos(axis),-.052*lean];
+  const head = [shoulder[0]-.34*Math.sin(axis-.077),
+                shoulder[1]+.325*Math.cos(axis-.077),.035+.12*lean];
+
+  // The left hand traces an arc outside the head and stays planted for both kicks.
+  const floor = [-.05,.032,.11];
+  const dx = floor[0]-shoulder[0], dy = shoulder[1]-floor[1];
+  const angle = mix(Math.atan2(.316,.635),Math.PI+Math.atan2(dx,dy),reach);
+  const radius = mix(Math.hypot(.316,.635),Math.hypot(dx,dy),reach)+.046*Math.sin(Math.PI*reach)**2;
+  const support = [shoulder[0]-radius*Math.sin(angle),Math.max(floor[1],shoulder[1]+radius*Math.cos(angle)),
+                   mix(.095,floor[2],reach)];
+  const grip = .316*(1-transfer);
+  const center = [shoulder[0]+.128*transfer, shoulder[1]+.635+.092*transfer+.022*press,.095];
+  const roll = -.09*reach+.045*press-.067*swap*press+.082*rebound;
+  const slope = Math.tan(roll)/.994;
+  const palm = [center[0]+grip,center[1]-grip*slope,center[2]];
+  // Slide the returning hand along the slanted edge as the board levels.
+  support[1] += (1-reach)*(center[1]-.635-shoulder[1]-(support[0]-center[0])*slope);
+  const arms = [liftingArm(shoulder,palm,1),liftingArm(shoulder,support,-1)];
+
+  // The front leg sweeps out first. Trade the high kick for a bent knee,
+  // then let the trailing foot absorb the landing before the board is caught.
+  const legs = [plant(hip,[.17,.026],-1,1),plant(hip,[-.246,.026],1,1)];
+  const sweep = ease(t,6.33,6.66)-ease(t,7.69,8.10);
+  const air = ease(t,6.55,6.8)-ease(t,7.70,7.94);
+  const high = ease(t,6.61,6.96)-ease(t,7.54,7.88);
+  const kicks = [
+    kick(hip,-.68+high*(.27+1.51*swap),-.74+.57*high,.45-.4*swap*high),
+    kick(hip,-.19+high*(1.35-1.91*swap),1.33-1.18*high+.35*swap,.09+.25*swap)
+  ];
+  legs.forEach((leg,i) => {
+    legs[i] = leg.map((point,j) => between(point,kicks[i][j],i ? sweep : air));
+  });
+
+  // Wind up the board, turn it through 360 degrees on the free palm and catch.
+  const spin = ease(t,6.47,7.70);
+  const yaw = 378*spin - 12*ease(t,6.26,6.47) - 6*ease(t,7.70,7.98);
+  return {head,shoulder,hip,arms,legs,board:{center,roll,yaw}};
+}
+
 function choreography(t, travel) {
   const firstPush = .09*ease(t,.38,.57)-.066*ease(t,.61,.88);
   const fraction = clamp((t-START)/(RELEASE-START));
@@ -159,6 +224,8 @@ function choreography(t, travel) {
   let pose;
   if (t < 2.69) {
     pose = blendPose(pushingPose(t,distance,strideLength),greeting(t),ease(t,RELEASE,2.69));
+  } else if (t > DANCE && t < END) {
+    pose = breakdance(t);
   } else {
     pose = t < REACH ? greeting(t) : liftSign(t);
   }

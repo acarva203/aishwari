@@ -12,14 +12,20 @@ The portfolio calls its own `/api/stars` endpoint. The Python handler sends a ha
 
 ## Local checks
 
+Run `python3 -m unittest discover -s tests` from the repository root to test the request limits and production origin checks offline.
+
 Start the services as described in the [portfolio README](../README.md). Run `supabase test db` against the local development stack to check permissions, repeat visits and missing or changing countries. The SQL fixtures run inside a transaction that rolls back. The sample page does not call the API.
 
-## Before a public release
+## Production
 
-Apply the migration in this directory to the intended Supabase project. Keep the private schema out of the exposed API schemas. The Vercel Python function expects these server-side settings.
+Vercel connects the `aishwari` production environment to the dedicated `aishwari-stars` Supabase project. Preview deployments have no database credentials. Keep the private schema out of the exposed API schemas. The Vercel Python function expects these server-side settings.
 
 - `STARS_ORIGIN` is the exact HTTPS origin of the site, such as `https://aishwari.vercel.app`, without a trailing slash.
 - `SUPABASE_URL` is the project's API URL.
 - `SUPABASE_SECRET_KEY` is a [server secret key](https://supabase.com/docs/guides/getting-started/api-keys). Keep it out of public files and browser scripts.
 
-The function reads the [country header](https://vercel.com/docs/headers/request-headers#x-vercel-ip-country) on Vercel. It ignores browser-supplied location fields. Vercel Analytics is unnecessary. Configure request limits for the public write endpoint before launch. A caller can create arbitrary new receipts even with normal browser deduplication.
+The function reads the [country header](https://vercel.com/docs/headers/request-headers#x-vercel-ip-country) on Vercel. It ignores browser-supplied location fields. Vercel Analytics is unnecessary.
+
+Each running function instance allows 60 valid write attempts per network address in a one-minute window. It keeps a keyed digest in memory and discards all buckets and the key when the window rolls over. This slows bursts but cannot prevent a determined caller from issuing new receipts. Reads are independent of this limit.
+
+For a new database, apply the migration in this directory once. The initial production setup used the Supabase SQL editor. Before deploying future changes with the CLI, check the linked project's migration history. If version `20261224000100` is missing and its objects are already present, [record it as applied](https://supabase.com/docs/reference/cli/supabase-migration-repair) with `supabase migration repair 20261224000100 --status applied --remote`.

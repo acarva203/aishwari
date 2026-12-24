@@ -1,8 +1,10 @@
 """Same-origin star counter for the portfolio and its local preview."""
-from hashlib import sha256
+from hashlib import blake2s, sha256
 from http.server import BaseHTTPRequestHandler
 import json
 import os
+from threading import Lock
+from time import monotonic
 from urllib.request import Request, urlopen
 from uuid import UUID
 
@@ -21,6 +23,35 @@ PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS
 ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY
 UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW
 """.split())
+
+
+class WriteLimit:
+    """Best-effort burst protection per warm worker, independent of deduplication."""
+    def __init__(self):
+        self.lock = Lock()
+        self.expires = 0
+        self.buckets = {}
+
+    def allow(self, address):
+        with self.lock:
+            now = monotonic()
+            if now >= self.expires:
+                self.expires = now + 60
+                self.salt = os.urandom(32)
+                self.buckets.clear()
+            # Shared campus networks need headroom. Keep only a short-lived
+            # keyed digest, never the address, and bound memory per worker.
+            bucket = blake2s(address.encode(), key=self.salt, digest_size=16).digest()
+            if bucket not in self.buckets and len(self.buckets) >= 8192:
+                return False
+            hits = self.buckets.get(bucket, 0)
+            if hits >= 60:
+                return False
+            self.buckets[bucket] = hits + 1
+            return True
+
+
+writes = WriteLimit()
 
 
 def star_totals(url, key, receipt=None, country=None):
@@ -96,6 +127,9 @@ class handler(BaseHTTPRequestHandler):
                 return self.respond(400)
         except (ValueError, TypeError, AttributeError):
             return self.respond(400)
+        if os.environ.get("VERCEL") == "1" and not writes.allow(
+                self.headers.get("X-Vercel-Forwarded-For", self.headers.get("X-Real-IP", ""))):
+            return self.respond(429)
         self.send_totals(receipt)
 
     def origin(self):

@@ -13,7 +13,9 @@ Open [index.html](index.html) locally in a browser. The site uses HTML, CSS and 
 - The site follows the system theme until you choose one. Reduced motion keeps the illustrations still.
 - The GitHub section checks for recent public repositories every three minutes while the tab is visible. It keeps saved links available offline.
 
-## Preview the visitor stars
+## Visitor stars
+
+On the [live portfolio](https://aishwari.vercel.app), the first visit from a browser adds a star to the footer. Supabase counts the distinct countries represented. Visits with no country estimate also add a star. Refreshing the page or opening another tab keeps the same star.
 
 Open the exported `build/Aishwari-stars-preview.html` to try **Add visitor** and **New country**. The demo starts with 64 sample visitors from 14 countries and never writes to the database.
 
@@ -28,7 +30,7 @@ Open the [local portfolio](http://127.0.0.1:4173/) or the [sample pile](http://1
 
 A local visit has no inferred country. To simulate one, start the preview with `python3 preview.py --country US`. Use a fresh browser profile to simulate a new visitor. The footer shows a country count once a known country has left a star. The most recent stars tumble through the margins and land by the footer. Reduced motion shows the settled pile immediately.
 
-See [the counter setup](supabase/README.md) for database tests, deduplication and future hosting settings.
+See [the counter setup](supabase/README.md) for database tests, deduplication and production settings.
 
 ## Edit and export
 

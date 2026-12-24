@@ -1,5 +1,6 @@
 build/
 supabase/
+tests/
 preview.py
 export.py
 previews/stars-demo.js

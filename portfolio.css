@@ -107,6 +107,7 @@ nav a, .back { display: inline-flex; align-items: center; min-height: 44px; }
   --heading-gap: clamp(1.4rem,2.1vw,2.35rem);
 }
 .school { margin-top: var(--heading-gap); padding-block: 1.55rem 0; }
+.ucd-wordmark { display: block; width: clamp(7.5rem,10vw,9.75rem); height: auto; margin-bottom: 1rem; color: #022851; }
 .school h3 { font-size:clamp(1.5rem,2.15vw,2rem); line-height:1.15; margin-bottom: .7rem; text-wrap:balance; }
 .school p { color: var(--tint); font-size:clamp(1rem,1.2vw,1.16rem); }
 .school .years { margin-top:.8rem; font-size: .96rem; font-variant-numeric: tabular-nums; }
@@ -474,6 +475,7 @@ footer span { font-size: 1.4rem; }
   background: #e8eaff;
 }
 [data-theme="dark"] .send button:hover { background:#bdc6ff; }
+[data-theme="dark"] .ucd-wordmark { color:#ffbf00; }
 [data-theme="dark"] .stanford { --paper:#242b47; }
 [data-theme="dark"] .openai { --paper:#313b60; }
 [data-theme="dark"] .pairr { --paper:#414e7b; }

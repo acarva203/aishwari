@@ -11,6 +11,8 @@ def read(name):
 
 def export():
     page = read("index.html")
+    icon = b64encode((ROOT / "favicon.svg").read_bytes()).decode("ascii")
+    page = page.replace('href="favicon.svg"', f'href="data:image/svg+xml;base64,{icon}"')
     font = b64encode((ROOT / "Philosopher-Bold.ttf").read_bytes()).decode("ascii")
     for name in ("intro.css", "portfolio.css"):
         styles = read(name)

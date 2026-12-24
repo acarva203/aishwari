@@ -130,11 +130,6 @@ details a, .figure-source a { text-decoration: underline; text-underline-offset:
 .decisions dl > div:last-child { padding-bottom: 0; }
 .decisions dt { font-weight: 600; color: var(--ink); }
 .decisions dd { font-weight: 400; color: var(--tint); line-height: 1.5; }
-.street-photo img { display: block; width: 100%; height: auto; border-radius: clamp(1.2rem,2.1vw,2rem); }
-.street-photo a { text-decoration: underline; text-underline-offset: .2em; }
-@media (min-width: 48.01rem) {
-  .lighting-study { grid-template-columns: 1.07fr 1fr; }
-}
 
 /* Compare the original illustration with the two masks. */
 #compare { user-select: none; -webkit-user-select: none; }

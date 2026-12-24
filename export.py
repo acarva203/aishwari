@@ -6,7 +6,6 @@ ROOT = Path(__file__).resolve().parent
 STUDIES = ("downtown-davis", "digital-closet")
 IMAGES = {
     **{f"{name}.svg": "image/svg+xml" for name in STUDIES},
-    "davis-second-street.jpg": "image/jpeg",
     "logos/stanford.png": "image/png",
     "logos/openai.svg": "image/svg+xml",
     "logos/openai-white.svg": "image/svg+xml",

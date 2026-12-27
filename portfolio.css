@@ -27,7 +27,7 @@ body {
 .wrap { width: min(83%, 83rem); margin-inline: auto; }
 a { color: inherit; text-decoration: none; }
 a, button, summary { -webkit-tap-highlight-color: transparent; }
-a:hover, .inline { text-decoration: underline; text-underline-offset: .24em; }
+a:hover, #poster-preview span { text-decoration: underline; text-underline-offset: .24em; }
 a:focus-visible, button:focus-visible, summary:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 4px;
@@ -207,8 +207,90 @@ summary:hover .toggle, summary:focus-visible .toggle { background:var(--ink); co
   text-wrap: pretty;
 }
 .description p + p { margin-top: .74em; }
-.inline { display: inline-block; margin-top: 1rem; font-weight: 500; }
-.inline:hover { text-decoration-thickness: 2px; }
+#poster-preview {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  margin-top: 1.25rem;
+  padding: 0;
+  max-width: 100%;
+  background: transparent;
+  border-radius: .45rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: zoom-in;
+}
+#poster-preview img {
+  width: clamp(5rem, 9vw, 7rem);
+  height: auto;
+  margin-right: .25rem;
+  border-radius: .4rem;
+  box-shadow: 0 .25rem .75rem #10132d30;
+  transition: transform .18s ease;
+}
+#poster-preview:is(:hover,:focus-visible) img { transform: translateY(-3px); }
+#poster-preview:hover span { text-decoration-thickness: 2px; }
+#poster-preview svg, .poster-tools svg {
+  width: 1.25em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+html:has(#poster[open]) { overflow: hidden; }
+#poster {
+  --room: calc(100vh - 5.5rem);
+  width: calc(100% - 2rem);
+  max-width: calc(var(--room) * 4 / 3);
+  max-height: none;
+  padding: 0;
+  border: 0;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: var(--page-top);
+  color: var(--ink);
+  box-shadow: 0 1.5rem 5rem #080b2470;
+}
+@supports (height: 100dvh) {
+  #poster { --room: calc(100dvh - 5.5rem); }
+}
+#poster::backdrop {
+  background: #080b23a8;
+  backdrop-filter: blur(4px);
+}
+.poster-tools {
+  height: 3.5rem;
+  padding: 0 .5rem 0 1rem;
+  display: flex;
+  align-items: center;
+}
+#poster-title { margin-right: auto; font-size: clamp(1.05rem, 3vw, 1.4rem); }
+.poster-tools button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 50%;
+  background: transparent;
+}
+.poster-tools button:hover { background: var(--page-rule); }
+.poster-tools button:focus-visible, .poster-view:focus-visible { outline: 3px solid var(--accent); outline-offset: -4px; }
+.poster-view {
+  aspect-ratio: 4 / 3;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: white;
+  cursor: zoom-in;
+}
+.poster-view img { display: block; width: 100%; height: auto; user-select: none; background-size: cover; }
+#poster.zoomed { max-width: none; }
+#poster.zoomed .plus { display: none; }
+#poster.zoomed .poster-view { height: var(--room); aspect-ratio: auto; cursor: grab; }
+#poster.zoomed .poster-view:active { cursor: grabbing; }
+#poster.zoomed img { width: max(140rem, 175%, var(--room) * 4 / 3); }
 .short-label { display: none; }
 .studies { margin-top: clamp(3.75rem,7vw,7.5rem); }
 .study-links {

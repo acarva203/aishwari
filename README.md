@@ -10,6 +10,7 @@ Open [index.html](index.html) locally in a browser. The site uses HTML, CSS and 
 
 - The [intro animation](previews/intro.mp4) replays every three minutes when visible. You can pause it or replay it manually. Select the sign to go to Contact. With reduced motion enabled, the character starts with the sign raised.
 - Expand an Experience entry to see the details. Hover over a figure, tap it or focus it and press Enter to play its gesture.
+- Under **PAIRR at UC Davis**, select the [research poster](conference.jpg) to open it over the page. Select a spot to zoom in, then drag or scroll to read. Press Escape or select the close button to return.
 - Explore the city’s role in [Reviving Downtown Davis](downtown-davis.html) or inspect the training data in [Digital Closet](digital-closet.html). The case studies share `studies.css` and `studies.js`. The clothing diagrams are illustrations, and the reported results come from the class project.
 - The site follows the system theme until you choose one. Reduced motion keeps the illustrations still.
 - The GitHub section checks for recent public repositories every three minutes while the tab is visible. It keeps saved links available offline.

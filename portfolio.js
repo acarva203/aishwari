@@ -293,6 +293,60 @@ themeButton.addEventListener('click',() => {
 systemTheme.addEventListener('change',() => { if (!chosenTheme) applyTheme(); });
 applyTheme();
 
+// Keep the selected part of the poster in view when switching to reading size.
+{
+  const preview = document.querySelector('#poster-preview');
+  const dialog = document.querySelector('#poster');
+  const view = dialog.querySelector('.poster-view');
+  const image = view.querySelector('img');
+  const zoom = dialog.querySelector('#poster-zoom');
+  let dragged = false;
+
+  function setZoom(enlarged, x = 0, y = 0) {
+    dialog.classList.toggle('zoomed', enlarged);
+    zoom.title = enlarged ? 'Zoom out' : 'Zoom in';
+    zoom.setAttribute('aria-label', zoom.title);
+    if (enlarged) {
+      view.scrollLeft = x * image.clientWidth - view.clientWidth / 2;
+      view.scrollTop = y * image.clientHeight - view.clientHeight / 2;
+      view.focus({preventScroll: true});
+    }
+  }
+
+  preview.addEventListener('click', () => {
+    // Show the thumbnail while the full-size JPEG loads.
+    image.style.backgroundImage = 'url("' + preview.querySelector('img').src + '")';
+    dialog.showModal();
+  });
+  dialog.querySelector('#poster-close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener('close', () => {
+    setZoom(false);
+    preview.focus({preventScroll: true});
+  });
+  zoom.addEventListener('click', () => setZoom(!dialog.classList.contains('zoomed')));
+  image.addEventListener('click', event => {
+    if (dragged) return;
+    setZoom(!dialog.classList.contains('zoomed'),
+      event.offsetX / image.clientWidth, event.offsetY / image.clientHeight);
+  });
+
+  // Touch and trackpad users can scroll naturally. Allow mouse dragging too.
+  image.addEventListener('pointerdown', event => {
+    dragged = false;
+    if (dialog.classList.contains('zoomed') && event.pointerType === 'mouse' && event.button === 0) {
+      image.setPointerCapture(event.pointerId);
+    }
+  });
+  image.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse' || !image.hasPointerCapture(event.pointerId)) return;
+    dragged = true;
+    view.scrollBy(-event.movementX, -event.movementY);
+  });
+}
+
 const feedStatus = document.querySelector('#last-sync');
 const refreshButton = document.querySelector('#refresh');
 const refreshEvery = 180000;

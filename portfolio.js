@@ -300,16 +300,45 @@ applyTheme();
   const view = dialog.querySelector('.poster-view');
   const image = view.querySelector('img');
   const zoom = dialog.querySelector('#poster-zoom');
-  let dragged = false;
+  const more = dialog.querySelector('#poster-more');
+  const compact = matchMedia('(max-width: 48rem), (pointer: coarse) and (max-width: 64rem)');
+  let dragged = false, position;
 
-  function setZoom(enlarged, x = 0, y = 0) {
+  function rememberPosition() {
+    position = {
+      width: view.clientWidth,
+      x: (view.scrollLeft + view.clientWidth / 2) / image.clientWidth,
+      y: (view.scrollTop + view.clientHeight / 2) / image.clientHeight
+    };
+  }
+
+  function centerOn(x, y) {
+    view.scrollLeft = dialog.classList.contains('columns') ? Math.floor(x * 3) * view.clientWidth
+                                                         : x * image.clientWidth - view.clientWidth / 2;
+    view.scrollTop = y * image.clientHeight - view.clientHeight / 2;
+    rememberPosition();
+  }
+
+  // On rotation preserve the reading position as a fraction of the poster.
+  view.addEventListener('scroll', () => {
+    if (position && position.width === view.clientWidth) rememberPosition();
+  });
+  window.addEventListener('resize', () => {
+    if (position && dialog.open && position.width !== view.clientWidth) centerOn(position.x, position.y);
+  });
+
+  function setZoom(enlarged, x = 0, y = 0, detail = false) {
+    const columns = enlarged && compact.matches && !detail;
     dialog.classList.toggle('zoomed', enlarged);
+    dialog.classList.toggle('columns', columns);
+    more.hidden = !columns;
     zoom.title = enlarged ? 'Zoom out' : 'Zoom in';
     zoom.setAttribute('aria-label', zoom.title);
     if (enlarged) {
-      view.scrollLeft = x * image.clientWidth - view.clientWidth / 2;
-      view.scrollTop = y * image.clientHeight - view.clientHeight / 2;
+      centerOn(x, y);
       view.focus({preventScroll: true});
+    } else {
+      position = null;
     }
   }
 
@@ -327,6 +356,7 @@ applyTheme();
     preview.focus({preventScroll: true});
   });
   zoom.addEventListener('click', () => setZoom(!dialog.classList.contains('zoomed')));
+  more.addEventListener('click', () => setZoom(true, position.x, position.y, true));
   image.addEventListener('click', event => {
     if (dragged) return;
     setZoom(!dialog.classList.contains('zoomed'),

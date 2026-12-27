@@ -241,8 +241,11 @@ summary:hover .toggle, summary:focus-visible .toggle { background:var(--ink); co
 }
 html:has(#poster[open]) { overflow: hidden; }
 #poster {
-  --room: calc(100vh - 5.5rem);
-  width: calc(100% - 2rem);
+  --viewport: 100vh;
+  --toolbar: 3.5rem;
+  --gap: 1rem;
+  --room: calc(var(--viewport) - var(--toolbar) - 2 * var(--gap));
+  width: calc(100% - 2 * var(--gap));
   max-width: calc(var(--room) * 4 / 3);
   max-height: none;
   padding: 0;
@@ -254,19 +257,31 @@ html:has(#poster[open]) { overflow: hidden; }
   box-shadow: 0 1.5rem 5rem #080b2470;
 }
 @supports (height: 100dvh) {
-  #poster { --room: calc(100dvh - 5.5rem); }
+  #poster { --viewport: 100dvh; }
+}
+@media (max-height: 21rem) {
+  #poster { --toolbar: 44px; --gap: .5rem; }
 }
 #poster::backdrop {
   background: #080b23a8;
   backdrop-filter: blur(4px);
 }
 .poster-tools {
-  height: 3.5rem;
+  height: var(--toolbar);
   padding: 0 .5rem 0 1rem;
   display: flex;
   align-items: center;
 }
-#poster-title { margin-right: auto; font-size: clamp(1.05rem, 3vw, 1.4rem); }
+#poster-title {
+  margin-right: auto;
+  font-size: clamp(1.05rem, 3vw, 1.4rem);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-width: 22rem), (max-height: 19rem) {
+  #poster-title span { position: absolute; clip-path: inset(50%); }
+}
 .poster-tools button {
   display: grid;
   place-items: center;
@@ -291,6 +306,23 @@ html:has(#poster[open]) { overflow: hidden; }
 #poster.zoomed .poster-view { height: var(--room); aspect-ratio: auto; cursor: grab; }
 #poster.zoomed .poster-view:active { cursor: grabbing; }
 #poster.zoomed img { width: max(140rem, 175%, var(--room) * 4 / 3); }
+
+/* A swipe moves between the three print columns of the same full-size image. */
+.poster-columns { display: none; }
+#poster.columns .poster-view {
+  display: grid;
+  grid-template-columns: 300%;
+  height: auto;
+  max-height: var(--room);
+  scroll-snap-type: x mandatory;
+}
+#poster.columns img, #poster.columns .poster-columns { grid-area: 1 / 1; width: 100%; }
+#poster.columns .poster-columns { display: flex; pointer-events: none; }
+.poster-columns span { flex: 1; scroll-snap-align: start; scroll-snap-stop: always; }
+@media (max-width: 48rem), (pointer: coarse) and (max-width: 64rem) {
+  #poster.zoomed { --gap: .5rem; border-radius: .75rem; }
+  #poster.zoomed:not(.columns) img { width: max(140rem, 425%); }
+}
 .short-label { display: none; }
 .studies { margin-top: clamp(3.75rem,7vw,7.5rem); }
 .study-links {

@@ -224,7 +224,12 @@
   </footer>
   <dialog id="poster" aria-labelledby="poster-title">
     <div class="poster-tools">
-      <h2 id="poster-title">PAIRR research poster</h2>
+      <h2 id="poster-title">PAIRR <span>research </span>poster</h2>
+      <button type="button" id="poster-more" aria-label="Zoom in further" title="Zoom in further" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="10" cy="10" r="6.75"/><path d="m15 15 6 6M7 10h6M10 7v6"/>
+        </svg>
+      </button>
       <button type="button" id="poster-zoom" aria-label="Zoom in" title="Zoom in">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="10" cy="10" r="6.75"/><path d="m15 15 6 6M7 10h6"/><path class="plus" d="M10 7v6"/>
@@ -237,6 +242,7 @@
     <div class="poster-view" role="region" aria-label="Conference poster" tabindex="0">
       <img src="conference.jpg" width="4608" height="3456" loading="lazy" draggable="false"
            alt="Building AI Literacy through Writing Courses. The PAIRR study found the largest gains in AI literacy among students with little or no previous AI use.">
+      <div class="poster-columns" aria-hidden="true"><span></span><span></span><span></span></div>
     </div>
   </dialog>
   <canvas id="visitor-stars" data-api="/api/stars" hidden aria-hidden="true"></canvas>

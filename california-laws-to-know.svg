@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="350" viewBox="0 0 640 350">
+  <title>A magnifying glass over an open law book with a map of California and golden poppies</title>
+  <defs>
+    <linearGradient id="desk" x2=".1" y2="1">
+      <stop stop-color="#555ca6"/><stop offset=".58" stop-color="#9899d7"/><stop offset="1" stop-color="#c9c3ef"/>
+    </linearGradient>
+    <linearGradient id="left">
+      <stop stop-color="#ffebb9"/><stop offset=".42" stop-color="#fff9e8"/><stop offset=".87" stop-color="#fff0d7"/><stop offset="1" stop-color="#dec0b3"/>
+    </linearGradient>
+    <linearGradient id="right">
+      <stop stop-color="#f3d2b6"/><stop offset=".17" stop-color="#fff6dc"/><stop offset=".8" stop-color="#fff9e9"/><stop offset="1" stop-color="#ffe3b0"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".6" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#b7c2f8"/>
+    </linearGradient>
+    <g id="spark">
+      <path d="M0-13Q1-1 10 0 1 1 0 13-1 1-10 0-1-1 0-13" fill="#fff0b0"/>
+    </g>
+    <g id="poppy">
+      <path d="M0 0Q-34-6-33-40q9-7 20 1-5-11 10-17 16 4 17 17 12-7 22 0Q33-8 0 0" fill="#ffbc57"/>
+      <path d="M0 0Q-24-15-16-45 2-37 6-18L22-43Q30-16 0 0" fill="#ef785d"/>
+      <path d="M0 0q-25-3-30-29Q-9-28 0 0" fill="#ff984e"/>
+      <path d="M0 0q-4-32 27-41Q31-9 0 0" fill="#ffab40"/>
+      <path d="M-8-4 0 4 9-5Q1-1-8-4" fill="#484b83"/>
+    </g>
+  </defs>
+  <path d="M0 0h640v350H0z" fill="url(#desk)"/>
+  <g fill="#ece1ff">
+    <circle cx="108" cy="31" r="2.3"/><circle cx="220" cy="20" r="1.8"/>
+    <circle cx="42" cy="140" r="2"/><circle cx="510" cy="42" r="1.9"/>
+    <circle cx="582" cy="100" r="2.2"/><circle cx="366" cy="39" r="2"/>
+  </g>
+  <use href="#spark" x="63" y="77"/><use href="#spark" x="555" y="53"/>
+  <use href="#spark" transform="translate(309 32) scale(.78)"/>
+  <use href="#spark" transform="translate(600 152) scale(.69)"/>
+  <ellipse cx="320" cy="303" rx="262" ry="20" fill="#6464a0" opacity=".46"/>
+  <path d="M125 84Q226 55 320 97q88-42 195-13l49 209Q452 272 343 306q-23 21-46 0Q196 273 76 293z" fill="#373867" stroke="#373867" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M126 82Q229 54 320 96q88-42 194-14l47 203Q433 266 341 298q-21 20-42 0Q208 268 79 285z" fill="#675899" stroke="#f1968e" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M127 80Q212 46 320 90q96-43 193-10l34 182v15q-125-18-227 16-104-33-227-16v-15z" fill="#d9968e"/>
+  <path d="M93 269q121-20 227 17 100-36 227-17" fill="none" stroke="#ffe5b0" stroke-width="4"/>
+  <path d="M93 262 132 66q94-26 188 17v198q-113-41-227-19" fill="url(#left)"/>
+  <path d="M320 83q94-43 188-17l39 196q-114-22-227 19" fill="url(#right)"/>
+  <path d="M144 78q81-21 157 12m38 0q80-33 157-12M124 240q82-14 166 12m61 0q86-26 165-12" fill="none" stroke="#dcab93" stroke-width="2"/>
+  <path d="M320 84v195" stroke="#bb8586" stroke-width="2"/>
+  <path d="M451 57q15 0 31 3l10 55-18-10-14 14z" fill="#c46878"/>
+  <path d="M451 57q12 0 26 2l9 46-13-7-10 10z" fill="#f68d82"/>
+  <g transform="translate(153 92) rotate(5 60 70)">
+    <path d="M10 0h48v43l63 60 5 11-5 5-1 11 3 6-30 4-5-14-10-8-9-3-9-6-11-1-4-13-14-18 1-6-6-6-3-10 6 5-6-12-5-6-3-15-6-9 3-10z" fill="#6664af" stroke="#454783" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M42 30l3.5 8 9 .8-7 6 2 9-7.5-5-8 5 2.5-9-7-6 9-.8z" fill="#ffce79"/>
+  </g>
+  <g stroke="#b9a0a7" stroke-linecap="round" stroke-width="5" fill="none">
+    <path d="M358 115q39-16 85-16m-85 38q69-24 130-13m-130 35q65-22 135-15m-135 37q69-22 139-16m-139 38q75-21 141-17m-141 39q28-10 65-14"/>
+  </g>
+  <g transform="translate(424 154) rotate(-44)">
+    <path d="M-14 66h28v110a14 14 0 0 1-28 0z" fill="#3a3967"/>
+    <path d="M-7 87v82" stroke="#7472ad" stroke-width="6" stroke-linecap="round"/>
+    <rect x="-16" y="62" width="32" height="20" rx="4" fill="#ffc57e"/>
+    <path d="M-14 91h28m-28 73h28" stroke="#ffbb80" stroke-width="4"/>
+    <circle cy="4" r="68" fill="#464477"/>
+    <circle r="63" fill="url(#glass)" stroke="#ffc57e" stroke-width="9"/>
+    <circle r="57" fill="none" stroke="#946187" stroke-width="3"/>
+    <path d="M-44-20a49 49 0 0 1 72-20" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <text x="424" y="180" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="86" fill="#484888">§</text>
+  <g stroke="#444979" stroke-width="5" stroke-linecap="round" fill="none">
+    <path d="M102 355Q121 299 63 218M103 346q9-59 47-86M92 355q-19-50-72-65"/>
+  </g>
+  <path d="M85 350Q29 332 27 311q40 2 58 39m4 0q-8-32-39-68 37 4 42 39-4-35 8-42 14 23 2 71m8 0q19-44 65-45-18 23-49 27 52-9 67 10l-34 8" fill="#41457b"/>
+  <use href="#poppy" transform="translate(64 220) rotate(-18) scale(1.07)"/>
+  <use href="#poppy" transform="translate(146 264) rotate(27) scale(.86)"/>
+  <use href="#poppy" transform="translate(24 292) rotate(-50) scale(.73)"/>
+  <use href="#spark" transform="translate(584 232) scale(.92)"/>
+  <use href="#spark" transform="translate(209 299) scale(.65)"/>
+</svg>

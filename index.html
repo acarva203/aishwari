@@ -141,8 +141,19 @@
 
     </div>
     <section class="wrap studies" id="case-studies" aria-labelledby="studies-title">
-      <h2 id="studies-title">Projects</h2>
-      <div class="study-links">
+      <div class="project-header">
+        <h2 id="studies-title">Projects</h2>
+        <div class="project-controls" hidden>
+          <span role="status" aria-atomic="true"></span>
+          <button type="button" aria-label="Previous project" aria-controls="project-list">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg>
+          </button>
+          <button type="button" aria-label="Next project" aria-controls="project-list">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="study-links" id="project-list">
         <a href="https://aggie-room-finder.vercel.app/" aria-labelledby="rooms-title">
           <img src="aggie-room-finder.svg" alt="" width="640" height="350" loading="lazy">
           <h3 id="rooms-title">Aggie Room Finder

@@ -377,6 +377,74 @@ applyTheme();
   });
 }
 
+function setupProjectCarousel() {
+  const section = document.querySelector('#case-studies');
+  const track = section.querySelector('#project-list');
+  const cards = Array.from(track.children);
+  if (cards.length < 2) return;
+
+  const controls = section.querySelector('.project-controls');
+  const [previous, next] = controls.querySelectorAll('button');
+  const status = controls.querySelector('[role="status"]');
+  let first = 0, visible, step, settle;
+
+  function select(index) {
+    first = Math.max(0, Math.min(index, cards.length - visible));
+    const end = first + visible;
+    previous.setAttribute('aria-disabled', first === 0);
+    next.setAttribute('aria-disabled', end === cards.length);
+    cards.forEach((card, i) => { card.inert = i < first || i >= end; });
+    const range = visible === 1 ? first + 1 : `${first + 1}–${end}`;
+    const message = `${range} of ${cards.length}`;
+    if (status.textContent !== message) status.textContent = message;
+  }
+
+  function move(index, animate = true) {
+    clearTimeout(settle);
+    select(index);
+    track.scrollTo({left: first * step, behavior: animate && !reduced.matches ? 'smooth' : 'instant'});
+  }
+
+  function resize() {
+    visible = Number(getComputedStyle(track).getPropertyValue('--visible'));
+    step = cards[1].getBoundingClientRect().left - cards[0].getBoundingClientRect().left;
+    const focused = cards.indexOf(document.activeElement);
+    move(focused >= first + visible ? focused : first, false);
+  }
+
+  previous.addEventListener('click', () => { if (first > 0) move(first - 1); });
+  next.addEventListener('click', () => { if (first + visible < cards.length) move(first + 1); });
+  section.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const focused = cards.indexOf(event.target);
+    const current = focused < 0 ? first : focused;
+    const target = {ArrowLeft: current - 1, ArrowRight: current + 1, Home: 0, End: cards.length - 1}[event.key];
+    if (target === undefined) return;
+    event.preventDefault();
+    if (focused < 0) return move(target);
+    if (!cards[target]) return;
+    if (target < first) move(target);
+    if (target >= first + visible) move(target - visible + 1);
+    cards[target].focus({preventScroll: true});
+  });
+
+  // Swipes and trackpad scrolling use native snapping. Wait for the final
+  // position so a fast sequence of button presses keeps its intended target.
+  track.addEventListener('scroll', () => {
+    clearTimeout(settle);
+    settle = setTimeout(() => {
+      const index = Math.round(track.scrollLeft / step);
+      if (index !== first) select(index);
+    }, 100);
+  });
+  section.setAttribute('aria-roledescription', 'carousel');
+  track.classList.add('carousel');
+  controls.hidden = false;
+  resize();
+  new ResizeObserver(resize).observe(track);
+}
+setupProjectCarousel();
+
 const feedStatus = document.querySelector('#last-sync');
 const refreshButton = document.querySelector('#refresh');
 const refreshEvery = 180000;
